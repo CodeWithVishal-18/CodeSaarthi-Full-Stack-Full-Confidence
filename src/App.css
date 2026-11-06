@@ -141,3 +141,8 @@ button:hover {
   background: #0d6efd;
   color: white;
 }
+/* Keeps course sidebars below the fixed-top navbar when scrolling */
+.sidebar-sticky {
+  position: sticky;
+  top: 72px;
+}
