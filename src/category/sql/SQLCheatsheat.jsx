@@ -3,8 +3,16 @@ import useFetch from '../../hooks/useFetch';
 
 
 let SQLCheatsheat = memo(() => {
-    let { data } = useFetch("https://dummyjson.com/c/3110-b46a-48c3-9f05")
-    if (!data) {
+    let { data, error, loading, retry } = useFetch("https://dummyjson.com/c/3110-b46a-48c3-9f05")
+    if (error) {
+        return (
+            <div className="text-center mt-4">
+                <p className="text-danger"><i className="bi bi-exclamation-triangle-fill"></i> Couldn't load the cheatsheet. Please check your connection and try again.</p>
+                <button className="btn btn-outline-primary" onClick={retry}><i className="bi bi-arrow-clockwise"></i> Retry</button>
+            </div>
+        );
+    }
+    if (loading || !data) {
         return <p className="text-center mt-4">Loading cheatsheet ...</p>;
     }
     let copyCode = (text) => {
