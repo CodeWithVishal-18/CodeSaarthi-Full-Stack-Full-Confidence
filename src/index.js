@@ -22,7 +22,7 @@ let routes = createBrowserRouter([
     element: <App />, children: [
       { index: true, element: <Home /> },
       { path: "html/:topicSlug?", element: <HTML /> },
-      { path: "javascript", element: <JavaScript /> },
+      { path: "javascript/:topicSlug?", element: <JavaScript /> },
       { path: "sql", element: <SQL /> },
       { path: "sqlcheatsheet", element: <SQLCheatsheat /> },
       { path: "logic_building", element: <LogicBuilding /> },
