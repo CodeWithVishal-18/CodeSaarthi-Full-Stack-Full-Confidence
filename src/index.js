@@ -21,7 +21,7 @@ let routes = createBrowserRouter([
     path: "/",
     element: <App />, children: [
       { index: true, element: <Home /> },
-      { path: "html", element: <HTML /> },
+      { path: "html/:topicSlug?", element: <HTML /> },
       { path: "javascript", element: <JavaScript /> },
       { path: "sql", element: <SQL /> },
       { path: "sqlcheatsheet", element: <SQLCheatsheat /> },
