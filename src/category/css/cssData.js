@@ -80,5 +80,87 @@ export let cssCourse = [
                 "hint": "Inline styles usually override internal and external styles."
             }
         ]
+    },
+    {
+        "id": 2,
+        "title": "Selectors",
+        "description": "Learn how to target HTML elements with element, class, ID, group, combinator and attribute selectors.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "Element Selector",
+                "description": "Selects all elements of a given tag name.",
+                "example": "p {\n  color: #333;\n}"
+            },
+            {
+                "id": 2,
+                "title": "Class Selector",
+                "description": "Selects all elements with a given class. Starts with a dot (.). A class can be used on many elements.",
+                "example": "<p class=\"note\">Remember this</p>\n\n.note {\n  background: lightyellow;\n}"
+            },
+            {
+                "id": 3,
+                "title": "ID Selector",
+                "description": "Selects the one element with a given id. Starts with a hash (#). An id must be unique on the page.",
+                "example": "<div id=\"header\">My Site</div>\n\n#header {\n  padding: 20px;\n}"
+            },
+            {
+                "id": 4,
+                "title": "Universal and Group Selectors",
+                "description": "* selects every element. A comma groups several selectors so they share the same styles.",
+                "example": "* {\n  margin: 0;\n  box-sizing: border-box;\n}\n\nh1, h2, h3 {\n  font-family: Georgia, serif;\n}"
+            },
+            {
+                "id": 5,
+                "title": "Combinators",
+                "description": "Combinators select elements based on their relationship: descendant (space), child (>), adjacent sibling (+) and general sibling (~).",
+                "example": "nav a { }        /* any <a> inside nav */\nul > li { }      /* direct children only */\nh2 + p { }       /* first <p> right after h2 */\nh2 ~ p { }       /* all <p> after h2 */"
+            },
+            {
+                "id": 6,
+                "title": "Attribute Selectors",
+                "description": "Select elements based on their attributes or attribute values.",
+                "example": "input[type=\"email\"] {\n  border: 1px solid blue;\n}\n\na[href^=\"https\"] {\n  color: green;\n}"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Which symbol is used for a class selector?",
+                "options": [
+                    "#",
+                    ".",
+                    "*"
+                ],
+                "answer": "."
+            },
+            {
+                "question": "What does the selector ul > li select?",
+                "options": [
+                    "All li elements on the page",
+                    "li elements that are direct children of ul",
+                    "The first li inside ul"
+                ],
+                "answer": "li elements that are direct children of ul"
+            },
+            {
+                "question": "How many elements should share the same id?",
+                "options": [
+                    "Only one",
+                    "Any number",
+                    "Up to two"
+                ],
+                "answer": "Only one"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Make every link inside a <nav> white and every other link blue.",
+                "hint": "Use a descendant selector like nav a."
+            },
+            {
+                "task": "Give all inputs of type password a red border.",
+                "hint": "Use input[type=\"password\"]."
+            }
+        ]
     }
 ]
