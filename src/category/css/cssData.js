@@ -162,5 +162,87 @@ export let cssCourse = [
                 "hint": "Use input[type=\"password\"]."
             }
         ]
+    },
+    {
+        "id": 3,
+        "title": "Colors & Units",
+        "description": "Learn the different ways to write colors and the units used for sizes in CSS.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "Color Names and HEX",
+                "description": "Colors can be written as names like red, or as HEX codes like #ff0000 where each pair is red, green and blue.",
+                "example": "h1 { color: tomato; }\np { color: #333333; }\n.box { background: #0d6efd; }"
+            },
+            {
+                "id": 2,
+                "title": "RGB and RGBA",
+                "description": "rgb() mixes red, green and blue from 0 to 255. rgba() adds an alpha value from 0 (transparent) to 1 (solid).",
+                "example": ".overlay {\n  background: rgba(0, 0, 0, 0.5);\n}\n\n.text {\n  color: rgb(34, 139, 34);\n}"
+            },
+            {
+                "id": 3,
+                "title": "HSL",
+                "description": "hsl() describes a color by hue (0-360), saturation (%) and lightness (%). It makes it easy to create lighter or darker shades.",
+                "example": ".btn { background: hsl(210, 80%, 50%); }\n.btn:hover { background: hsl(210, 80%, 40%); }"
+            },
+            {
+                "id": 4,
+                "title": "Absolute Units",
+                "description": "px is the most common absolute unit. It stays the same size no matter the parent or screen.",
+                "example": ".card {\n  width: 300px;\n  border: 1px solid #ccc;\n}"
+            },
+            {
+                "id": 5,
+                "title": "Relative Units: %, em, rem",
+                "description": "% is relative to the parent. em is relative to the element's font size. rem is relative to the root (html) font size, which makes it predictable.",
+                "example": "html { font-size: 16px; }\n\nh1 { font-size: 2rem; }     /* 32px */\n.container { width: 80%; }\nbutton { padding: 0.5em 1em; }"
+            },
+            {
+                "id": 6,
+                "title": "Viewport Units",
+                "description": "vw and vh are 1% of the viewport width and height. They are useful for full-screen sections.",
+                "example": ".hero {\n  height: 100vh;\n  width: 100vw;\n}"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "What does the 'a' in rgba() control?",
+                "options": [
+                    "Angle",
+                    "Transparency",
+                    "Brightness"
+                ],
+                "answer": "Transparency"
+            },
+            {
+                "question": "If the root font size is 16px, how big is 2rem?",
+                "options": [
+                    "16px",
+                    "32px",
+                    "2px"
+                ],
+                "answer": "32px"
+            },
+            {
+                "question": "What does 100vh mean?",
+                "options": [
+                    "100% of the viewport height",
+                    "100 pixels high",
+                    "100% of the parent height"
+                ],
+                "answer": "100% of the viewport height"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Create a full-screen hero section with a semi-transparent dark overlay.",
+                "hint": "Use height: 100vh and background: rgba(0, 0, 0, 0.6)."
+            },
+            {
+                "task": "Set all headings with rem units so they scale when you change the html font size.",
+                "hint": "Change html { font-size } and watch the headings resize."
+            }
+        ]
     }
 ]
