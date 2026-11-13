@@ -244,5 +244,87 @@ export let cssCourse = [
                 "hint": "Change html { font-size } and watch the headings resize."
             }
         ]
+    },
+    {
+        "id": 4,
+        "title": "Box Model",
+        "description": "Every element is a rectangular box. Learn how content, padding, border and margin decide its size and spacing.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "What is the Box Model?",
+                "description": "Each box has four layers: content in the middle, then padding, then border, then margin on the outside.",
+                "example": ".box {\n  width: 200px;      /* content */\n  padding: 20px;     /* inside space */\n  border: 2px solid; /* edge */\n  margin: 10px;      /* outside space */\n}"
+            },
+            {
+                "id": 2,
+                "title": "Padding",
+                "description": "Padding is the space between the content and the border. It takes the element's background color.",
+                "example": ".btn {\n  padding: 10px 20px; /* top-bottom left-right */\n}\n\n.card {\n  padding-top: 16px;\n}"
+            },
+            {
+                "id": 3,
+                "title": "Margin",
+                "description": "Margin is the space outside the border that pushes other elements away. margin: 0 auto centers a block that has a width.",
+                "example": ".container {\n  width: 800px;\n  margin: 0 auto; /* center horizontally */\n}"
+            },
+            {
+                "id": 4,
+                "title": "Border",
+                "description": "A border has a width, a style and a color. border-radius rounds the corners.",
+                "example": ".card {\n  border: 1px solid #ddd;\n  border-radius: 8px;\n}\n\n.avatar {\n  border-radius: 50%; /* circle */\n}"
+            },
+            {
+                "id": 5,
+                "title": "box-sizing",
+                "description": "By default width covers only the content, so padding and border make the box bigger. box-sizing: border-box includes them in the width, which is easier to work with.",
+                "example": "*, *::before, *::after {\n  box-sizing: border-box;\n}"
+            },
+            {
+                "id": 6,
+                "title": "Margin Collapse",
+                "description": "When two vertical margins meet, they collapse into the larger one instead of adding up.",
+                "example": "h1 { margin-bottom: 30px; }\np  { margin-top: 20px; }\n/* space between them is 30px, not 50px */"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Which layer is between the content and the border?",
+                "options": [
+                    "Margin",
+                    "Padding",
+                    "Outline"
+                ],
+                "answer": "Padding"
+            },
+            {
+                "question": "What does box-sizing: border-box do?",
+                "options": [
+                    "Removes the border",
+                    "Includes padding and border in the width",
+                    "Adds margin around the box"
+                ],
+                "answer": "Includes padding and border in the width"
+            },
+            {
+                "question": "How do you center a block element that has a fixed width?",
+                "options": [
+                    "text-align: center",
+                    "margin: 0 auto",
+                    "padding: auto"
+                ],
+                "answer": "margin: 0 auto"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Build a card with 20px padding, a 1px gray border, rounded corners and center it on the page.",
+                "hint": "Use a width, margin: 0 auto and border-radius."
+            },
+            {
+                "task": "Make a circular profile picture.",
+                "hint": "Give the image equal width and height and border-radius: 50%."
+            }
+        ]
     }
 ]
