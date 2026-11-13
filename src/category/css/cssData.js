@@ -326,5 +326,78 @@ export let cssCourse = [
                 "hint": "Give the image equal width and height and border-radius: 50%."
             }
         ]
+    },
+    {
+        "id": 5,
+        "title": "Typography",
+        "description": "Style text with fonts, sizes, weights, spacing and alignment, and load web fonts.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "font-family",
+                "description": "Sets the font. Always list fallback fonts and end with a generic family like sans-serif.",
+                "example": "body {\n  font-family: 'Segoe UI', Arial, sans-serif;\n}"
+            },
+            {
+                "id": 2,
+                "title": "font-size and font-weight",
+                "description": "font-size sets the text size. font-weight sets how bold it is, from 100 to 900 or keywords like bold.",
+                "example": "h1 {\n  font-size: 2.5rem;\n  font-weight: 700;\n}\n\n.light {\n  font-weight: 300;\n}"
+            },
+            {
+                "id": 3,
+                "title": "line-height and letter-spacing",
+                "description": "line-height controls the space between lines. letter-spacing controls the space between characters.",
+                "example": "p {\n  line-height: 1.6;\n}\n\n.label {\n  letter-spacing: 2px;\n  text-transform: uppercase;\n}"
+            },
+            {
+                "id": 4,
+                "title": "Text Alignment and Decoration",
+                "description": "text-align aligns text left, right, center or justify. text-decoration adds or removes underlines.",
+                "example": "h2 { text-align: center; }\n\na {\n  text-decoration: none;\n}\na:hover {\n  text-decoration: underline;\n}"
+            },
+            {
+                "id": 5,
+                "title": "Google Fonts",
+                "description": "Web fonts like Google Fonts are loaded with a <link> tag and then used in font-family.",
+                "example": "<link href=\"https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap\" rel=\"stylesheet\">\n\nbody {\n  font-family: 'Poppins', sans-serif;\n}"
+            },
+            {
+                "id": 6,
+                "title": "Text Overflow",
+                "description": "Cut long text with an ellipsis (...) using white-space, overflow and text-overflow together.",
+                "example": ".title {\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Why should font-family end with a generic family like sans-serif?",
+                "options": [
+                    "It makes the text bold",
+                    "It is a fallback if other fonts are not available",
+                    "It is required by HTML"
+                ],
+                "answer": "It is a fallback if other fonts are not available"
+            },
+            {
+                "question": "Which property removes the underline from links?",
+                "options": [
+                    "text-decoration: none",
+                    "font-style: none",
+                    "underline: false"
+                ],
+                "answer": "text-decoration: none"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Load a Google Font and use it for all headings while the body uses a system font.",
+                "hint": "Add the <link> in <head> and set font-family on h1, h2, h3."
+            },
+            {
+                "task": "Make a single-line product title that ends with ... when it is too long.",
+                "hint": "Combine white-space: nowrap, overflow: hidden and text-overflow: ellipsis."
+            }
+        ]
     }
 ]
