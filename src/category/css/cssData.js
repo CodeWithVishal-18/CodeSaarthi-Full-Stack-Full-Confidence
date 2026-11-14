@@ -399,5 +399,78 @@ export let cssCourse = [
                 "hint": "Combine white-space: nowrap, overflow: hidden and text-overflow: ellipsis."
             }
         ]
+    },
+    {
+        "id": 6,
+        "title": "Backgrounds & Borders",
+        "description": "Add background colors, images and gradients, and style borders and shadows.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "background-color",
+                "description": "Sets a solid background color for an element.",
+                "example": ".alert {\n  background-color: #fff3cd;\n}"
+            },
+            {
+                "id": 2,
+                "title": "background-image",
+                "description": "Adds an image behind the content. Use background-size, background-position and background-repeat to control it.",
+                "example": ".hero {\n  background-image: url('hero.jpg');\n  background-size: cover;\n  background-position: center;\n  background-repeat: no-repeat;\n}"
+            },
+            {
+                "id": 3,
+                "title": "Gradients",
+                "description": "linear-gradient() and radial-gradient() create smooth transitions between colors without an image.",
+                "example": ".banner {\n  background: linear-gradient(to right, #6a11cb, #2575fc);\n}\n\n.spot {\n  background: radial-gradient(circle, #fff, #ccc);\n}"
+            },
+            {
+                "id": 4,
+                "title": "Border Styles",
+                "description": "Borders can be solid, dashed, dotted or double, and can be set per side.",
+                "example": ".box {\n  border: 2px dashed gray;\n}\n\n.underline {\n  border-bottom: 3px solid orange;\n}"
+            },
+            {
+                "id": 5,
+                "title": "box-shadow",
+                "description": "Adds a shadow around a box: x-offset, y-offset, blur, spread and color.",
+                "example": ".card {\n  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);\n}"
+            },
+            {
+                "id": 6,
+                "title": "text-shadow",
+                "description": "Adds a shadow behind text: x-offset, y-offset, blur and color.",
+                "example": "h1 {\n  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);\n}"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Which value makes a background image fill the whole element?",
+                "options": [
+                    "background-size: cover",
+                    "background-size: repeat",
+                    "background-fill: full"
+                ],
+                "answer": "background-size: cover"
+            },
+            {
+                "question": "Which property adds a shadow to a box?",
+                "options": [
+                    "text-shadow",
+                    "box-shadow",
+                    "shadow"
+                ],
+                "answer": "box-shadow"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Create a banner with a left-to-right gradient and white centered text.",
+                "hint": "Use background: linear-gradient(to right, color1, color2)."
+            },
+            {
+                "task": "Make a card that looks raised with a soft shadow.",
+                "hint": "Try box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15)."
+            }
+        ]
     }
 ]
