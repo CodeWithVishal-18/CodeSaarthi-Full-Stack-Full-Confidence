@@ -472,5 +472,87 @@ export let cssCourse = [
                 "hint": "Try box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15)."
             }
         ]
+    },
+    {
+        "id": 7,
+        "title": "Display & Positioning",
+        "description": "Control how elements flow on the page with display, position and z-index.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "display: block, inline, inline-block",
+                "description": "Block elements take the full width and start on a new line. Inline elements sit in the line and ignore width and height. inline-block sits in the line but accepts width and height.",
+                "example": "span.tag {\n  display: inline-block;\n  padding: 4px 8px;\n}\n\na.btn {\n  display: block;\n}"
+            },
+            {
+                "id": 2,
+                "title": "display: none vs visibility: hidden",
+                "description": "display: none removes the element from the layout. visibility: hidden hides it but keeps its space.",
+                "example": ".hidden { display: none; }\n.invisible { visibility: hidden; }"
+            },
+            {
+                "id": 3,
+                "title": "position: relative and absolute",
+                "description": "relative moves an element from its normal place and becomes the reference for absolute children. absolute places an element exactly inside its nearest positioned parent.",
+                "example": ".card { position: relative; }\n\n.badge {\n  position: absolute;\n  top: 10px;\n  right: 10px;\n}"
+            },
+            {
+                "id": 4,
+                "title": "position: fixed",
+                "description": "A fixed element stays in the same place on the screen even when you scroll, like a fixed navbar.",
+                "example": ".navbar {\n  position: fixed;\n  top: 0;\n  left: 0;\n  width: 100%;\n}"
+            },
+            {
+                "id": 5,
+                "title": "position: sticky",
+                "description": "A sticky element scrolls normally until it reaches the given offset, then sticks there.",
+                "example": ".sidebar {\n  position: sticky;\n  top: 72px;\n}"
+            },
+            {
+                "id": 6,
+                "title": "z-index",
+                "description": "z-index controls which positioned element appears on top. Higher values sit above lower ones.",
+                "example": ".modal { position: fixed; z-index: 1000; }\n.overlay { position: fixed; z-index: 999; }"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Which position keeps an element in place while scrolling?",
+                "options": [
+                    "relative",
+                    "fixed",
+                    "static"
+                ],
+                "answer": "fixed"
+            },
+            {
+                "question": "An absolute element is placed relative to what?",
+                "options": [
+                    "The browser window always",
+                    "Its nearest positioned ancestor",
+                    "The previous sibling"
+                ],
+                "answer": "Its nearest positioned ancestor"
+            },
+            {
+                "question": "Which hides an element but keeps its space?",
+                "options": [
+                    "display: none",
+                    "visibility: hidden",
+                    "opacity: none"
+                ],
+                "answer": "visibility: hidden"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Add a 'New' badge to the top-right corner of a product card.",
+                "hint": "Card gets position: relative, badge gets position: absolute with top and right."
+            },
+            {
+                "task": "Make a navbar that stays at the top while scrolling.",
+                "hint": "Use position: fixed or position: sticky with top: 0."
+            }
+        ]
     }
 ]
