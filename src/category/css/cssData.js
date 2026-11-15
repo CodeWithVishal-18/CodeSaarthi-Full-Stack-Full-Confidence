@@ -554,5 +554,87 @@ export let cssCourse = [
                 "hint": "Use position: fixed or position: sticky with top: 0."
             }
         ]
+    },
+    {
+        "id": 8,
+        "title": "Flexbox",
+        "description": "Build one-dimensional layouts in a row or a column and align items easily with Flexbox.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "Flex Container",
+                "description": "display: flex on a parent turns its direct children into flex items placed in a row.",
+                "example": ".container {\n  display: flex;\n}"
+            },
+            {
+                "id": 2,
+                "title": "flex-direction and flex-wrap",
+                "description": "flex-direction sets the main axis (row or column). flex-wrap lets items move to a new line when there is no space.",
+                "example": ".container {\n  display: flex;\n  flex-direction: column;\n}\n\n.gallery {\n  display: flex;\n  flex-wrap: wrap;\n}"
+            },
+            {
+                "id": 3,
+                "title": "justify-content",
+                "description": "Aligns items along the main axis: flex-start, center, flex-end, space-between, space-around, space-evenly.",
+                "example": ".navbar {\n  display: flex;\n  justify-content: space-between;\n}"
+            },
+            {
+                "id": 4,
+                "title": "align-items",
+                "description": "Aligns items along the cross axis: stretch, flex-start, center, flex-end, baseline.",
+                "example": ".row {\n  display: flex;\n  align-items: center;\n}"
+            },
+            {
+                "id": 5,
+                "title": "Centering with Flexbox",
+                "description": "justify-content and align-items together center anything horizontally and vertically.",
+                "example": ".center {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n}"
+            },
+            {
+                "id": 6,
+                "title": "gap and flex (grow, shrink, basis)",
+                "description": "gap adds space between items. flex: 1 lets an item grow to fill the remaining space.",
+                "example": ".container {\n  display: flex;\n  gap: 16px;\n}\n\n.main { flex: 1; }\n.sidebar { flex: 0 0 250px; }"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Which property aligns flex items along the main axis?",
+                "options": [
+                    "align-items",
+                    "justify-content",
+                    "flex-direction"
+                ],
+                "answer": "justify-content"
+            },
+            {
+                "question": "What does flex: 1 do on an item?",
+                "options": [
+                    "Makes it 1px wide",
+                    "Lets it grow to fill remaining space",
+                    "Moves it to the first position"
+                ],
+                "answer": "Lets it grow to fill remaining space"
+            },
+            {
+                "question": "Which property adds space between flex items?",
+                "options": [
+                    "gap",
+                    "margin-between",
+                    "spacing"
+                ],
+                "answer": "gap"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Build a navbar with the logo on the left and links on the right.",
+                "hint": "display: flex with justify-content: space-between and align-items: center."
+            },
+            {
+                "task": "Center a login box in the middle of the screen.",
+                "hint": "Parent: display: flex, justify-content: center, align-items: center, height: 100vh."
+            }
+        ]
     }
 ]
