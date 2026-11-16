@@ -718,5 +718,87 @@ export let cssCourse = [
                 "hint": "repeat(auto-fit, minmax(250px, 1fr))."
             }
         ]
+    },
+    {
+        "id": 10,
+        "title": "Responsive Design",
+        "description": "Make websites look good on phones, tablets and desktops using the viewport meta tag and media queries.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "Viewport Meta Tag",
+                "description": "This tag tells mobile browsers to use the device width. Without it, phones show a zoomed-out desktop page.",
+                "example": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">"
+            },
+            {
+                "id": 2,
+                "title": "Media Queries",
+                "description": "Media queries apply styles only when a condition is true, such as a minimum screen width.",
+                "example": "@media (max-width: 768px) {\n  .sidebar {\n    display: none;\n  }\n}"
+            },
+            {
+                "id": 3,
+                "title": "Mobile-First Approach",
+                "description": "Write styles for small screens first, then add min-width media queries for bigger screens.",
+                "example": ".grid { display: grid; grid-template-columns: 1fr; }\n\n@media (min-width: 768px) {\n  .grid { grid-template-columns: repeat(2, 1fr); }\n}\n\n@media (min-width: 1200px) {\n  .grid { grid-template-columns: repeat(4, 1fr); }\n}"
+            },
+            {
+                "id": 4,
+                "title": "Common Breakpoints",
+                "description": "Typical breakpoints are around 576px (phones), 768px (tablets), 992px (laptops) and 1200px (desktops). Pick them based on your content.",
+                "example": "@media (min-width: 576px) { }\n@media (min-width: 768px) { }\n@media (min-width: 992px) { }\n@media (min-width: 1200px) { }"
+            },
+            {
+                "id": 5,
+                "title": "Responsive Images",
+                "description": "max-width: 100% stops images from overflowing their container. object-fit controls how they fill a fixed box.",
+                "example": "img {\n  max-width: 100%;\n  height: auto;\n}\n\n.thumb {\n  width: 200px;\n  height: 200px;\n  object-fit: cover;\n}"
+            },
+            {
+                "id": 6,
+                "title": "Fluid Sizes with clamp()",
+                "description": "clamp(min, preferred, max) lets a value grow with the screen but stay within limits.",
+                "example": "h1 {\n  font-size: clamp(1.5rem, 4vw, 3rem);\n}"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "What is mobile-first design?",
+                "options": [
+                    "Designing only for mobile",
+                    "Writing small-screen styles first and adding styles for larger screens",
+                    "Using only px units"
+                ],
+                "answer": "Writing small-screen styles first and adding styles for larger screens"
+            },
+            {
+                "question": "Which CSS keeps images inside their container?",
+                "options": [
+                    "max-width: 100%",
+                    "width: 100vw",
+                    "overflow: images"
+                ],
+                "answer": "max-width: 100%"
+            },
+            {
+                "question": "What does @media (min-width: 768px) mean?",
+                "options": [
+                    "Apply styles when the screen is 768px or wider",
+                    "Apply styles when the screen is smaller than 768px",
+                    "Set the page width to 768px"
+                ],
+                "answer": "Apply styles when the screen is 768px or wider"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Make a 3-column layout that becomes 1 column on phones.",
+                "hint": "Start with 1 column and add a min-width media query for 3 columns."
+            },
+            {
+                "task": "Make the main heading grow with the screen but never be smaller than 24px or larger than 48px.",
+                "hint": "font-size: clamp(24px, 5vw, 48px)."
+            }
+        ]
     }
 ]
