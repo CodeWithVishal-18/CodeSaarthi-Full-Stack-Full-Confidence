@@ -636,5 +636,87 @@ export let cssCourse = [
                 "hint": "Parent: display: flex, justify-content: center, align-items: center, height: 100vh."
             }
         ]
+    },
+    {
+        "id": 9,
+        "title": "CSS Grid",
+        "description": "Build two-dimensional layouts with rows and columns using CSS Grid.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "Grid Container",
+                "description": "display: grid turns a parent into a grid. grid-template-columns defines the columns.",
+                "example": ".grid {\n  display: grid;\n  grid-template-columns: 200px 200px 200px;\n}"
+            },
+            {
+                "id": 2,
+                "title": "The fr Unit and repeat()",
+                "description": "fr is a fraction of the free space. repeat() avoids writing the same value many times.",
+                "example": ".grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 20px;\n}"
+            },
+            {
+                "id": 3,
+                "title": "Rows and gap",
+                "description": "grid-template-rows defines row sizes. gap adds space between rows and columns.",
+                "example": ".layout {\n  display: grid;\n  grid-template-rows: 60px 1fr 40px;\n  gap: 10px;\n}"
+            },
+            {
+                "id": 4,
+                "title": "Spanning Columns and Rows",
+                "description": "grid-column and grid-row let an item cover more than one cell.",
+                "example": ".featured {\n  grid-column: span 2;\n}\n\n.tall {\n  grid-row: 1 / 3;\n}"
+            },
+            {
+                "id": 5,
+                "title": "grid-template-areas",
+                "description": "Name areas of the layout and place items by name. It makes page layouts easy to read.",
+                "example": ".page {\n  display: grid;\n  grid-template-columns: 200px 1fr;\n  grid-template-areas:\n    \"header header\"\n    \"sidebar main\"\n    \"footer footer\";\n}\n\nheader { grid-area: header; }\naside  { grid-area: sidebar; }\nmain   { grid-area: main; }\nfooter { grid-area: footer; }"
+            },
+            {
+                "id": 6,
+                "title": "Responsive Grid with auto-fit and minmax",
+                "description": "auto-fit with minmax() creates as many columns as fit, without any media queries.",
+                "example": ".cards {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n  gap: 16px;\n}"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "What does 1fr mean in Grid?",
+                "options": [
+                    "1 frame",
+                    "One fraction of the free space",
+                    "1 pixel"
+                ],
+                "answer": "One fraction of the free space"
+            },
+            {
+                "question": "When should you choose Grid over Flexbox?",
+                "options": [
+                    "For layouts in both rows and columns",
+                    "Only for text",
+                    "Never, Flexbox is always better"
+                ],
+                "answer": "For layouts in both rows and columns"
+            },
+            {
+                "question": "Which property makes an item cover two columns?",
+                "options": [
+                    "grid-column: span 2",
+                    "column-count: 2",
+                    "grid-width: 2"
+                ],
+                "answer": "grid-column: span 2"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Create a page layout with header, sidebar, main and footer using grid-template-areas.",
+                "hint": "Give each element a grid-area name and draw the layout in grid-template-areas."
+            },
+            {
+                "task": "Build a card gallery that shows 1 to 4 columns depending on screen width.",
+                "hint": "repeat(auto-fit, minmax(250px, 1fr))."
+            }
+        ]
     }
 ]
