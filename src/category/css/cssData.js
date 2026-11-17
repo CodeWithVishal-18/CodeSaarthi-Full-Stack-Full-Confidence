@@ -800,5 +800,72 @@ export let cssCourse = [
                 "hint": "font-size: clamp(24px, 5vw, 48px)."
             }
         ]
+    },
+    {
+        "id": 11,
+        "title": "Pseudo-classes & Pseudo-elements",
+        "description": "Style elements based on their state or position, and style parts of elements without extra HTML.",
+        "topics": [
+            {
+                "id": 1,
+                "title": ":hover, :focus and :active",
+                "description": "These pseudo-classes style an element when the mouse is over it, when it has keyboard focus, or while it is being clicked.",
+                "example": ".btn:hover { background: #0b5ed7; }\n.btn:active { transform: scale(0.97); }\ninput:focus { outline: 2px solid #0d6efd; }"
+            },
+            {
+                "id": 2,
+                "title": ":first-child, :last-child, :nth-child()",
+                "description": "Select elements based on their position among siblings.",
+                "example": "li:first-child { font-weight: bold; }\nli:last-child { border-bottom: none; }\ntr:nth-child(even) { background: #f2f2f2; }"
+            },
+            {
+                "id": 3,
+                "title": ":not() and :checked",
+                "description": ":not() excludes elements. :checked selects checked checkboxes and radio buttons.",
+                "example": "p:not(.intro) { color: gray; }\n\ninput:checked + label {\n  color: green;\n}"
+            },
+            {
+                "id": 4,
+                "title": "::before and ::after",
+                "description": "These pseudo-elements insert content before or after an element's content. They need the content property.",
+                "example": ".required::after {\n  content: ' *';\n  color: red;\n}\n\n.quote::before {\n  content: '\\201C';\n}"
+            },
+            {
+                "id": 5,
+                "title": "::placeholder and ::selection",
+                "description": "Style the placeholder text of inputs and the text the user selects.",
+                "example": "input::placeholder {\n  color: #999;\n}\n\n::selection {\n  background: gold;\n}"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Which selector styles every even table row?",
+                "options": [
+                    "tr:even",
+                    "tr:nth-child(even)",
+                    "tr::even"
+                ],
+                "answer": "tr:nth-child(even)"
+            },
+            {
+                "question": "Which property is required for ::before and ::after to show?",
+                "options": [
+                    "display",
+                    "content",
+                    "position"
+                ],
+                "answer": "content"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Make a striped table where every other row has a light gray background.",
+                "hint": "Use tr:nth-child(even)."
+            },
+            {
+                "task": "Add a red * after every label with the class required.",
+                "hint": ".required::after { content: ' *'; }"
+            }
+        ]
     }
 ]
