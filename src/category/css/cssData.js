@@ -948,5 +948,72 @@ export let cssCourse = [
                 "hint": "A circle with one colored border side and animation: spin 1s linear infinite."
             }
         ]
+    },
+    {
+        "id": 13,
+        "title": "CSS Variables",
+        "description": "Store reusable values in custom properties to keep your styles consistent and build themes.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "Declaring Variables",
+                "description": "Custom properties start with two dashes. Declaring them on :root makes them available everywhere.",
+                "example": ":root {\n  --primary: #0d6efd;\n  --radius: 8px;\n  --spacing: 16px;\n}"
+            },
+            {
+                "id": 2,
+                "title": "Using var()",
+                "description": "Read a variable with var(). You can give a fallback value as the second argument.",
+                "example": ".btn {\n  background: var(--primary);\n  border-radius: var(--radius);\n  padding: var(--spacing, 12px);\n}"
+            },
+            {
+                "id": 3,
+                "title": "Scope and Overriding",
+                "description": "Variables follow the cascade. A variable set on an element overrides the global one for that element and its children.",
+                "example": ".danger-zone {\n  --primary: #dc3545;\n}\n/* buttons inside .danger-zone become red */"
+            },
+            {
+                "id": 4,
+                "title": "Dark Mode with Variables",
+                "description": "Change a few variables to switch the whole site between light and dark themes.",
+                "example": ":root {\n  --bg: #ffffff;\n  --text: #212529;\n}\n\n[data-theme=\"dark\"] {\n  --bg: #121212;\n  --text: #f1f1f1;\n}\n\nbody {\n  background: var(--bg);\n  color: var(--text);\n}"
+            },
+            {
+                "id": 5,
+                "title": "calc() with Variables",
+                "description": "calc() does math with mixed units and works well with variables.",
+                "example": ".sidebar {\n  width: calc(100% - var(--spacing) * 2);\n}"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "How does a CSS variable name start?",
+                "options": [
+                    "$",
+                    "--",
+                    "@"
+                ],
+                "answer": "--"
+            },
+            {
+                "question": "Which function reads a CSS variable?",
+                "options": [
+                    "get()",
+                    "var()",
+                    "use()"
+                ],
+                "answer": "var()"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Define a color palette with variables on :root and use it for buttons, links and headings.",
+                "hint": "--primary, --secondary, --text and var(--primary)."
+            },
+            {
+                "task": "Build a light/dark theme switch by changing variables on a data-theme attribute.",
+                "hint": "Toggle document.documentElement.dataset.theme with JavaScript."
+            }
+        ]
     }
 ]
