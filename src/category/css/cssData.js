@@ -867,5 +867,86 @@ export let cssCourse = [
                 "hint": ".required::after { content: ' *'; }"
             }
         ]
+    },
+    {
+        "id": 12,
+        "title": "Transitions & Animations",
+        "description": "Add smooth changes and motion with transitions, transforms and keyframe animations.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "transition",
+                "description": "A transition animates a property change smoothly over time, for example on hover.",
+                "example": ".btn {\n  background: #0d6efd;\n  transition: background 0.3s ease;\n}\n\n.btn:hover {\n  background: #084298;\n}"
+            },
+            {
+                "id": 2,
+                "title": "transform",
+                "description": "transform moves, rotates, scales or skews an element without changing the layout around it.",
+                "example": ".card:hover {\n  transform: translateY(-5px) scale(1.02);\n}\n\n.icon {\n  transform: rotate(45deg);\n}"
+            },
+            {
+                "id": 3,
+                "title": "Timing Functions",
+                "description": "Timing functions control the speed curve: linear, ease, ease-in, ease-out, ease-in-out or a custom cubic-bezier().",
+                "example": ".box {\n  transition: transform 0.5s ease-in-out;\n}"
+            },
+            {
+                "id": 4,
+                "title": "@keyframes",
+                "description": "@keyframes defines the steps of an animation from start (0% / from) to end (100% / to).",
+                "example": "@keyframes fadeIn {\n  from { opacity: 0; }\n  to   { opacity: 1; }\n}"
+            },
+            {
+                "id": 5,
+                "title": "animation Property",
+                "description": "Apply keyframes with animation: name, duration, timing, delay, iteration count and direction.",
+                "example": ".loader {\n  animation: spin 1s linear infinite;\n}\n\n@keyframes spin {\n  to { transform: rotate(360deg); }\n}"
+            },
+            {
+                "id": 6,
+                "title": "Respecting Reduced Motion",
+                "description": "Some users get sick from motion. The prefers-reduced-motion media query lets you turn animations off for them.",
+                "example": "@media (prefers-reduced-motion: reduce) {\n  * {\n    animation: none !important;\n    transition: none !important;\n  }\n}"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Which is used to define the steps of an animation?",
+                "options": [
+                    "@media",
+                    "@keyframes",
+                    "@animate"
+                ],
+                "answer": "@keyframes"
+            },
+            {
+                "question": "Which value makes an animation repeat forever?",
+                "options": [
+                    "infinite",
+                    "forever",
+                    "loop"
+                ],
+                "answer": "infinite"
+            },
+            {
+                "question": "Does transform change the layout of surrounding elements?",
+                "options": [
+                    "Yes",
+                    "No"
+                ],
+                "answer": "No"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Make a card lift up slightly with a bigger shadow when hovered.",
+                "hint": "Use transition, transform: translateY(-5px) and a stronger box-shadow on :hover."
+            },
+            {
+                "task": "Build a spinning loading circle.",
+                "hint": "A circle with one colored border side and animation: spin 1s linear infinite."
+            }
+        ]
     }
 ]
