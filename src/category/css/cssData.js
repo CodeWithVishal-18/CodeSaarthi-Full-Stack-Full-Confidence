@@ -1015,5 +1015,87 @@ export let cssCourse = [
                 "hint": "Toggle document.documentElement.dataset.theme with JavaScript."
             }
         ]
+    },
+    {
+        "id": 14,
+        "title": "Specificity & Cascade",
+        "description": "Understand how the browser decides which rule wins when several rules target the same element.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "The Cascade",
+                "description": "When two rules have the same importance and specificity, the one written later wins.",
+                "example": "p { color: blue; }\np { color: green; } /* green wins */"
+            },
+            {
+                "id": 2,
+                "title": "Specificity",
+                "description": "More specific selectors win. Order from weakest to strongest: element, class / attribute / pseudo-class, ID, inline style.",
+                "example": "p { color: black; }          /* 0-0-1 */\n.text { color: blue; }      /* 0-1-0 */\n#intro { color: red; }      /* 1-0-0  wins */"
+            },
+            {
+                "id": 3,
+                "title": "Inheritance",
+                "description": "Some properties like color and font are inherited by children. Others like margin and border are not. Use inherit to force it.",
+                "example": "body { color: #333; } /* children inherit this */\n\nbutton {\n  font: inherit;\n}"
+            },
+            {
+                "id": 4,
+                "title": "!important",
+                "description": "!important overrides normal rules. Avoid it, because it makes styles hard to change later.",
+                "example": ".hidden {\n  display: none !important;\n}"
+            },
+            {
+                "id": 5,
+                "title": "CSS Reset",
+                "description": "Browsers add default margins and styles. A small reset makes pages look the same in every browser.",
+                "example": "*, *::before, *::after {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 0;\n}\n\nimg {\n  display: block;\n  max-width: 100%;\n}"
+            },
+            {
+                "id": 6,
+                "title": "Naming Classes (BEM)",
+                "description": "BEM (Block__Element--Modifier) is a naming style that keeps selectors simple and avoids specificity fights.",
+                "example": ".card { }\n.card__title { }\n.card__button { }\n.card__button--primary { }"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Which selector has the highest specificity?",
+                "options": [
+                    "p",
+                    ".text",
+                    "#intro"
+                ],
+                "answer": "#intro"
+            },
+            {
+                "question": "Two rules have the same specificity. Which one wins?",
+                "options": [
+                    "The first one",
+                    "The last one",
+                    "Neither"
+                ],
+                "answer": "The last one"
+            },
+            {
+                "question": "Which property is inherited by default?",
+                "options": [
+                    "margin",
+                    "color",
+                    "border"
+                ],
+                "answer": "color"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Write three rules for the same paragraph with an element, a class and an ID selector and predict the final color.",
+                "hint": "ID beats class, class beats element."
+            },
+            {
+                "task": "Rename the classes of a small component using BEM.",
+                "hint": "block, block__element, block__element--modifier."
+            }
+        ]
     }
 ]
