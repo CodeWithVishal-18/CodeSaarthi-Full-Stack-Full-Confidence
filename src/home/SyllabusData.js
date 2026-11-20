@@ -11,8 +11,8 @@ export const SyllabusData = {
       id: 2,
       title: "CSS",
       description: "Style and design beautiful web pages.",
-      route: "/sorryy",
-      status: "beta"
+      route: "/css",
+      status: "active"
     },
     {
       id: 3,
