@@ -12,6 +12,7 @@ import SQL from './category/sql/SQL.jsx';
 import SQLCheatsheat from './category/sql/SQLCheatsheat.jsx';
 import ThemeProvider from './hooks/ThemeContext.js';
 import HTML from './category/html/HTML.jsx';
+import CSS from './category/css/CSS.jsx';
 import JavaScript from './category/javascript/JavaScript.jsx';
 import WorkingWindow from './WorkingWindow.jsx';
 import LogicBuilding from './category/logicBuilding/LogicBuilding.jsx';
@@ -22,6 +23,7 @@ let routes = createBrowserRouter([
     element: <App />, children: [
       { index: true, element: <Home /> },
       { path: "html/:topicSlug?", element: <HTML /> },
+      { path: "css/:topicSlug?", element: <CSS /> },
       { path: "javascript/:topicSlug?", element: <JavaScript /> },
       { path: "sql/:topicSlug?", element: <SQL /> },
       { path: "sqlcheatsheet", element: <SQLCheatsheat /> },
