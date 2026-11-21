@@ -80,5 +80,87 @@ export let javaCourse = [
                 "hint": "Use %s for text and %d for numbers in printf."
             }
         ]
+    },
+    {
+        "id": 2,
+        "title": "Variables & Data Types",
+        "description": "Store data in variables and learn Java's primitive and reference data types.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "Declaring Variables",
+                "description": "A variable has a type, a name and a value. Java is statically typed, so the type is fixed when you declare it.",
+                "example": "int age = 21;\nString name = \"Rahul\";\ndouble price = 99.50;"
+            },
+            {
+                "id": 2,
+                "title": "Primitive Data Types",
+                "description": "Java has 8 primitive types: byte, short, int, long for whole numbers; float, double for decimals; char for one character; boolean for true/false.",
+                "example": "byte b = 10;\nshort s = 1000;\nint i = 100000;\nlong l = 10000000000L;\nfloat f = 3.14f;\ndouble d = 3.14159;\nchar c = 'A';\nboolean ok = true;"
+            },
+            {
+                "id": 3,
+                "title": "Reference Types",
+                "description": "Reference types store the address of an object, not the value itself. String, arrays and objects of your classes are reference types.",
+                "example": "String city = \"Pune\";\nint[] marks = {90, 85, 70};\nStudent s = new Student();"
+            },
+            {
+                "id": 4,
+                "title": "Type Casting",
+                "description": "Widening (small to big type) happens automatically. Narrowing (big to small type) needs an explicit cast and may lose data.",
+                "example": "int x = 10;\ndouble y = x;          // widening: 10.0\n\ndouble p = 9.99;\nint q = (int) p;       // narrowing: 9"
+            },
+            {
+                "id": 5,
+                "title": "Constants with final",
+                "description": "A final variable cannot be changed after it is set. Constants are usually written in UPPER_CASE.",
+                "example": "final double PI = 3.14159;\n// PI = 3; // compile error"
+            },
+            {
+                "id": 6,
+                "title": "var (Local Type Inference)",
+                "description": "Since Java 10, var lets the compiler work out the type of a local variable from its value. The type is still fixed.",
+                "example": "var count = 10;        // int\nvar message = \"Hi\";    // String"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "How many primitive data types does Java have?",
+                "options": [
+                    "6",
+                    "8",
+                    "10"
+                ],
+                "answer": "8"
+            },
+            {
+                "question": "Which type stores true or false?",
+                "options": [
+                    "char",
+                    "boolean",
+                    "byte"
+                ],
+                "answer": "boolean"
+            },
+            {
+                "question": "What is the result of (int) 7.9?",
+                "options": [
+                    "8",
+                    "7",
+                    "7.9"
+                ],
+                "answer": "7"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Declare variables for a student's name, roll number, percentage and pass status, and print them.",
+                "hint": "Use String, int, double and boolean."
+            },
+            {
+                "task": "Convert a temperature from Celsius (double) to an int Fahrenheit value.",
+                "hint": "F = C * 9 / 5 + 32, then cast with (int)."
+            }
+        ]
     }
 ]
