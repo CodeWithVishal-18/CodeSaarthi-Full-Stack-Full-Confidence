@@ -162,5 +162,87 @@ export let javaCourse = [
                 "hint": "F = C * 9 / 5 + 32, then cast with (int)."
             }
         ]
+    },
+    {
+        "id": 3,
+        "title": "Operators",
+        "description": "Use arithmetic, relational, logical, assignment, unary and ternary operators.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "Arithmetic Operators",
+                "description": "+, -, *, / and %. Dividing two ints gives an int and drops the decimal part.",
+                "example": "int a = 10, b = 3;\nSystem.out.println(a / b);  // 3\nSystem.out.println(a % b);  // 1\nSystem.out.println(10.0 / 3); // 3.333..."
+            },
+            {
+                "id": 2,
+                "title": "Relational Operators",
+                "description": "==, !=, >, <, >= and <= compare values and return a boolean.",
+                "example": "int x = 5;\nSystem.out.println(x > 3);   // true\nSystem.out.println(x == 10); // false"
+            },
+            {
+                "id": 3,
+                "title": "Logical Operators",
+                "description": "&& (and), || (or) and ! (not) combine boolean conditions. && and || stop early when the result is already known (short-circuit).",
+                "example": "int age = 20;\nboolean hasId = true;\nif (age >= 18 && hasId) {\n    System.out.println(\"Allowed\");\n}"
+            },
+            {
+                "id": 4,
+                "title": "Assignment Operators",
+                "description": "= assigns a value. +=, -=, *=, /= and %= update a variable using its current value.",
+                "example": "int total = 100;\ntotal += 50;  // 150\ntotal -= 20;  // 130\ntotal *= 2;   // 260"
+            },
+            {
+                "id": 5,
+                "title": "Increment and Decrement",
+                "description": "++ adds 1 and -- subtracts 1. Prefix (++x) changes the value first; postfix (x++) uses the old value first.",
+                "example": "int x = 5;\nint a = x++; // a = 5, x = 6\nint b = ++x; // b = 7, x = 7"
+            },
+            {
+                "id": 6,
+                "title": "Ternary Operator",
+                "description": "condition ? valueIfTrue : valueIfFalse is a short form of a simple if-else.",
+                "example": "int marks = 72;\nString result = marks >= 35 ? \"Pass\" : \"Fail\";"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "What is the value of 7 / 2 in Java when both are int?",
+                "options": [
+                    "3.5",
+                    "3",
+                    "4"
+                ],
+                "answer": "3"
+            },
+            {
+                "question": "What does 10 % 4 return?",
+                "options": [
+                    "2",
+                    "2.5",
+                    "4"
+                ],
+                "answer": "2"
+            },
+            {
+                "question": "If x = 5, what is the value of y after int y = x++;?",
+                "options": [
+                    "5",
+                    "6",
+                    "4"
+                ],
+                "answer": "5"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Check if a number is even or odd using the ternary operator.",
+                "hint": "num % 2 == 0 ? \"Even\" : \"Odd\""
+            },
+            {
+                "task": "Calculate simple interest from principal, rate and time.",
+                "hint": "SI = P * R * T / 100. Use double to keep decimals."
+            }
+        ]
     }
 ]
