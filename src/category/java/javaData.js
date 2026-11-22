@@ -244,5 +244,78 @@ export let javaCourse = [
                 "hint": "SI = P * R * T / 100. Use double to keep decimals."
             }
         ]
+    },
+    {
+        "id": 4,
+        "title": "Conditional Statements",
+        "description": "Make decisions in code with if, else if, else and switch.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "if Statement",
+                "description": "Runs a block only when the condition is true.",
+                "example": "int temp = 38;\nif (temp > 35) {\n    System.out.println(\"It's hot\");\n}"
+            },
+            {
+                "id": 2,
+                "title": "if-else",
+                "description": "Runs one block when the condition is true and another when it is false.",
+                "example": "int age = 16;\nif (age >= 18) {\n    System.out.println(\"Can vote\");\n} else {\n    System.out.println(\"Cannot vote\");\n}"
+            },
+            {
+                "id": 3,
+                "title": "else-if Ladder",
+                "description": "Checks several conditions in order and runs the first one that is true.",
+                "example": "int marks = 78;\nif (marks >= 90) {\n    System.out.println(\"A\");\n} else if (marks >= 75) {\n    System.out.println(\"B\");\n} else if (marks >= 50) {\n    System.out.println(\"C\");\n} else {\n    System.out.println(\"Fail\");\n}"
+            },
+            {
+                "id": 4,
+                "title": "Nested if",
+                "description": "An if inside another if, for decisions that depend on an earlier decision.",
+                "example": "if (loggedIn) {\n    if (isAdmin) {\n        System.out.println(\"Admin panel\");\n    }\n}"
+            },
+            {
+                "id": 5,
+                "title": "switch Statement",
+                "description": "Chooses a block based on a value. Use break to stop falling through to the next case.",
+                "example": "int day = 3;\nswitch (day) {\n    case 1: System.out.println(\"Mon\"); break;\n    case 2: System.out.println(\"Tue\"); break;\n    case 3: System.out.println(\"Wed\"); break;\n    default: System.out.println(\"Other\");\n}"
+            },
+            {
+                "id": 6,
+                "title": "Switch Expressions (Java 14+)",
+                "description": "The arrow form of switch returns a value and does not fall through, so no break is needed.",
+                "example": "String name = switch (day) {\n    case 1 -> \"Mon\";\n    case 2 -> \"Tue\";\n    case 6, 7 -> \"Weekend\";\n    default -> \"Weekday\";\n};"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "What happens if you forget break in a classic switch case?",
+                "options": [
+                    "Compile error",
+                    "Execution falls through to the next case",
+                    "The switch stops"
+                ],
+                "answer": "Execution falls through to the next case"
+            },
+            {
+                "question": "Which block runs when no case matches in a switch?",
+                "options": [
+                    "else",
+                    "default",
+                    "finally"
+                ],
+                "answer": "default"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Print the grade for a student's marks using an else-if ladder.",
+                "hint": "Check the highest range first."
+            },
+            {
+                "task": "Write a calculator that takes two numbers and an operator (+, -, *, /) and uses switch.",
+                "hint": "Switch on a char and handle division by zero."
+            }
+        ]
     }
 ]
