@@ -317,5 +317,78 @@ export let javaCourse = [
                 "hint": "Switch on a char and handle division by zero."
             }
         ]
+    },
+    {
+        "id": 5,
+        "title": "Loops",
+        "description": "Repeat code with for, while, do-while and the enhanced for loop, and control loops with break and continue.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "for Loop",
+                "description": "Best when you know how many times to repeat. It has initialization, condition and update.",
+                "example": "for (int i = 1; i <= 5; i++) {\n    System.out.println(i);\n}"
+            },
+            {
+                "id": 2,
+                "title": "while Loop",
+                "description": "Repeats while the condition is true. The condition is checked before each run.",
+                "example": "int n = 5;\nwhile (n > 0) {\n    System.out.println(n);\n    n--;\n}"
+            },
+            {
+                "id": 3,
+                "title": "do-while Loop",
+                "description": "Runs the body first and checks the condition after, so it always runs at least once.",
+                "example": "int choice;\ndo {\n    choice = readMenuChoice();\n} while (choice != 0);"
+            },
+            {
+                "id": 4,
+                "title": "Enhanced for (for-each)",
+                "description": "Loops over every element of an array or collection without an index.",
+                "example": "int[] nums = {10, 20, 30};\nfor (int n : nums) {\n    System.out.println(n);\n}"
+            },
+            {
+                "id": 5,
+                "title": "break and continue",
+                "description": "break exits the loop. continue skips the rest of the current iteration and moves to the next one.",
+                "example": "for (int i = 1; i <= 10; i++) {\n    if (i == 3) continue; // skip 3\n    if (i == 6) break;    // stop at 6\n    System.out.println(i);\n}"
+            },
+            {
+                "id": 6,
+                "title": "Nested Loops",
+                "description": "A loop inside another loop. Common for patterns and tables.",
+                "example": "for (int i = 1; i <= 3; i++) {\n    for (int j = 1; j <= i; j++) {\n        System.out.print(\"* \");\n    }\n    System.out.println();\n}"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Which loop always runs at least once?",
+                "options": [
+                    "for",
+                    "while",
+                    "do-while"
+                ],
+                "answer": "do-while"
+            },
+            {
+                "question": "What does continue do?",
+                "options": [
+                    "Exits the loop",
+                    "Skips to the next iteration",
+                    "Restarts the program"
+                ],
+                "answer": "Skips to the next iteration"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Print the multiplication table of a number from 1 to 10.",
+                "hint": "Use a for loop and print num + \" x \" + i + \" = \" + num * i."
+            },
+            {
+                "task": "Find the sum of digits of a number, for example 1234 -> 10.",
+                "hint": "Use a while loop with n % 10 and n / 10."
+            }
+        ]
     }
 ]
