@@ -390,5 +390,81 @@ export let javaCourse = [
                 "hint": "Use a while loop with n % 10 and n / 10."
             }
         ]
+    },
+    {
+        "id": 6,
+        "title": "Arrays",
+        "description": "Store many values of the same type in one variable with one-dimensional and two-dimensional arrays.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "Creating Arrays",
+                "description": "An array has a fixed size. Indexes start at 0. Unset elements get default values (0, false or null).",
+                "example": "int[] marks = new int[5];\nmarks[0] = 90;\n\nString[] names = {\"Asha\", \"Ravi\", \"Neha\"};"
+            },
+            {
+                "id": 2,
+                "title": "Array Length and Looping",
+                "description": "array.length gives the size. Loop from 0 to length - 1.",
+                "example": "int[] nums = {4, 8, 15, 16};\nfor (int i = 0; i < nums.length; i++) {\n    System.out.println(nums[i]);\n}"
+            },
+            {
+                "id": 3,
+                "title": "ArrayIndexOutOfBoundsException",
+                "description": "Accessing an index below 0 or at length or above throws an exception at runtime.",
+                "example": "int[] a = new int[3];\na[3] = 10; // ArrayIndexOutOfBoundsException"
+            },
+            {
+                "id": 4,
+                "title": "2D Arrays",
+                "description": "A 2D array is an array of arrays, useful for tables and matrices.",
+                "example": "int[][] matrix = {\n    {1, 2, 3},\n    {4, 5, 6}\n};\nSystem.out.println(matrix[1][2]); // 6"
+            },
+            {
+                "id": 5,
+                "title": "Arrays Utility Class",
+                "description": "java.util.Arrays has ready-made methods to sort, search, fill and print arrays.",
+                "example": "import java.util.Arrays;\n\nint[] nums = {5, 2, 9, 1};\nArrays.sort(nums);\nSystem.out.println(Arrays.toString(nums)); // [1, 2, 5, 9]"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "What is the index of the first element in a Java array?",
+                "options": [
+                    "0",
+                    "1",
+                    "-1"
+                ],
+                "answer": "0"
+            },
+            {
+                "question": "How do you get the size of an array named arr?",
+                "options": [
+                    "arr.size()",
+                    "arr.length",
+                    "arr.length()"
+                ],
+                "answer": "arr.length"
+            },
+            {
+                "question": "What is the default value of an int array element?",
+                "options": [
+                    "null",
+                    "0",
+                    "undefined"
+                ],
+                "answer": "0"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Find the largest and smallest numbers in an array.",
+                "hint": "Start with the first element and compare it with the rest."
+            },
+            {
+                "task": "Reverse an array in place without using another array.",
+                "hint": "Swap elements from both ends moving towards the middle."
+            }
+        ]
     }
 ]
