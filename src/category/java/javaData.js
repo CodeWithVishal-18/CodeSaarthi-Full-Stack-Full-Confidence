@@ -466,5 +466,81 @@ export let javaCourse = [
                 "hint": "Swap elements from both ends moving towards the middle."
             }
         ]
+    },
+    {
+        "id": 7,
+        "title": "Strings",
+        "description": "Work with text using String methods, immutability and StringBuilder.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "Creating Strings",
+                "description": "Strings can be created with a literal or with new. Literals are stored in the String pool and reused.",
+                "example": "String a = \"Java\";\nString b = \"Java\";           // same object from the pool\nString c = new String(\"Java\"); // new object"
+            },
+            {
+                "id": 2,
+                "title": "Common String Methods",
+                "description": "String has many useful methods like length, charAt, substring, toUpperCase, contains, replace, split and trim.",
+                "example": "String s = \" Hello World \";\ns.length();          // 13\ns.trim();            // \"Hello World\"\ns.toUpperCase();     // \" HELLO WORLD \"\ns.trim().split(\" \"); // [\"Hello\", \"World\"]\ns.contains(\"World\"); // true"
+            },
+            {
+                "id": 3,
+                "title": "Comparing Strings",
+                "description": "== checks if two references point to the same object. equals() checks if the text is the same. Always use equals() for text.",
+                "example": "String a = \"hi\";\nString b = new String(\"hi\");\nSystem.out.println(a == b);       // false\nSystem.out.println(a.equals(b));  // true\nSystem.out.println(\"HI\".equalsIgnoreCase(a)); // true"
+            },
+            {
+                "id": 4,
+                "title": "String Immutability",
+                "description": "A String cannot be changed after it is created. Methods like concat or replace return a new String.",
+                "example": "String s = \"Java\";\ns.concat(\" Rocks\");\nSystem.out.println(s); // Java\n\ns = s.concat(\" Rocks\");\nSystem.out.println(s); // Java Rocks"
+            },
+            {
+                "id": 5,
+                "title": "StringBuilder",
+                "description": "StringBuilder is mutable, so it is much faster when you change text many times, for example inside a loop.",
+                "example": "StringBuilder sb = new StringBuilder();\nfor (int i = 1; i <= 3; i++) {\n    sb.append(i).append(\",\");\n}\nsb.reverse();\nSystem.out.println(sb); // ,3,2,1"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Which method should you use to compare the text of two Strings?",
+                "options": [
+                    "==",
+                    "equals()",
+                    "compare()"
+                ],
+                "answer": "equals()"
+            },
+            {
+                "question": "Why is StringBuilder preferred in loops?",
+                "options": [
+                    "It is immutable",
+                    "It is mutable, so it does not create a new object every time",
+                    "It uses less syntax"
+                ],
+                "answer": "It is mutable, so it does not create a new object every time"
+            },
+            {
+                "question": "What does \"Java\".charAt(1) return?",
+                "options": [
+                    "J",
+                    "a",
+                    "v"
+                ],
+                "answer": "a"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Check if a word is a palindrome, for example madam.",
+                "hint": "Compare the word with new StringBuilder(word).reverse().toString()."
+            },
+            {
+                "task": "Count the vowels in a sentence.",
+                "hint": "Loop with charAt and check \"aeiouAEIOU\".indexOf(ch) != -1."
+            }
+        ]
     }
 ]
