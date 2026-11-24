@@ -542,5 +542,87 @@ export let javaCourse = [
                 "hint": "Loop with charAt and check \"aeiouAEIOU\".indexOf(ch) != -1."
             }
         ]
+    },
+    {
+        "id": 8,
+        "title": "Methods",
+        "description": "Organize code into reusable methods with parameters, return values and overloading.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "Defining and Calling Methods",
+                "description": "A method has a return type, a name, parameters and a body. Call it by name with arguments.",
+                "example": "static int add(int a, int b) {\n    return a + b;\n}\n\nint sum = add(5, 3); // 8"
+            },
+            {
+                "id": 2,
+                "title": "void Methods",
+                "description": "A void method does not return a value. It just performs an action.",
+                "example": "static void greet(String name) {\n    System.out.println(\"Hello, \" + name);\n}"
+            },
+            {
+                "id": 3,
+                "title": "Pass by Value",
+                "description": "Java always passes a copy of the value. For objects, the copy is of the reference, so the method can change the object's fields but not replace the caller's reference.",
+                "example": "static void change(int x) { x = 100; }\n\nint n = 5;\nchange(n);\nSystem.out.println(n); // still 5"
+            },
+            {
+                "id": 4,
+                "title": "Method Overloading",
+                "description": "Several methods can share a name if their parameter lists are different.",
+                "example": "static int area(int side) { return side * side; }\nstatic int area(int l, int w) { return l * w; }\nstatic double area(double r) { return Math.PI * r * r; }"
+            },
+            {
+                "id": 5,
+                "title": "Variable Arguments (varargs)",
+                "description": "Type... lets a method take any number of arguments, which arrive as an array.",
+                "example": "static int sum(int... nums) {\n    int total = 0;\n    for (int n : nums) total += n;\n    return total;\n}\n\nsum(1, 2, 3, 4); // 10"
+            },
+            {
+                "id": 6,
+                "title": "Recursion",
+                "description": "A recursive method calls itself. It needs a base case to stop.",
+                "example": "static int factorial(int n) {\n    if (n <= 1) return 1;      // base case\n    return n * factorial(n - 1);\n}"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "What is method overloading?",
+                "options": [
+                    "Same name, different parameter lists",
+                    "Same name in parent and child class",
+                    "Calling a method too many times"
+                ],
+                "answer": "Same name, different parameter lists"
+            },
+            {
+                "question": "What does every recursive method need to avoid running forever?",
+                "options": [
+                    "A loop",
+                    "A base case",
+                    "A return type of void"
+                ],
+                "answer": "A base case"
+            },
+            {
+                "question": "Java passes arguments by…",
+                "options": [
+                    "Reference",
+                    "Value",
+                    "Pointer"
+                ],
+                "answer": "Value"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Write a method isPrime(int n) that returns true if n is prime.",
+                "hint": "Check divisibility from 2 up to Math.sqrt(n)."
+            },
+            {
+                "task": "Write a recursive method that returns the nth Fibonacci number.",
+                "hint": "fib(n) = fib(n - 1) + fib(n - 2), with fib(0) = 0 and fib(1) = 1."
+            }
+        ]
     }
 ]
