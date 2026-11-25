@@ -706,5 +706,86 @@ export let javaCourse = [
                 "hint": "Use a static counter that the constructor increments."
             }
         ]
+    },
+    {
+        "id": 10,
+        "title": "Encapsulation & Inheritance",
+        "description": "Protect data with encapsulation and reuse code through inheritance.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "Encapsulation",
+                "description": "Keep fields private and expose them through public getter and setter methods, so the class controls how its data changes.",
+                "example": "class Account {\n    private double balance;\n\n    public double getBalance() { return balance; }\n\n    public void deposit(double amt) {\n        if (amt > 0) balance += amt;\n    }\n}"
+            },
+            {
+                "id": 2,
+                "title": "Inheritance with extends",
+                "description": "A child class inherits fields and methods from a parent class using extends. Java supports single inheritance of classes.",
+                "example": "class Animal {\n    void eat() { System.out.println(\"Eating\"); }\n}\n\nclass Dog extends Animal {\n    void bark() { System.out.println(\"Barking\"); }\n}\n\nDog d = new Dog();\nd.eat();  // inherited\nd.bark();"
+            },
+            {
+                "id": 3,
+                "title": "The super Keyword",
+                "description": "super calls the parent's constructor or methods. super(...) must be the first line in a child constructor.",
+                "example": "class Person {\n    String name;\n    Person(String name) { this.name = name; }\n}\n\nclass Employee extends Person {\n    double salary;\n    Employee(String name, double salary) {\n        super(name);\n        this.salary = salary;\n    }\n}"
+            },
+            {
+                "id": 4,
+                "title": "Method Overriding",
+                "description": "A child class can give its own version of a parent method with the same signature. @Override asks the compiler to check it.",
+                "example": "class Animal {\n    void sound() { System.out.println(\"Some sound\"); }\n}\n\nclass Cat extends Animal {\n    @Override\n    void sound() { System.out.println(\"Meow\"); }\n}"
+            },
+            {
+                "id": 5,
+                "title": "Types of Inheritance",
+                "description": "Java classes support single, multilevel and hierarchical inheritance. Multiple inheritance of classes is not allowed, but a class can implement many interfaces.",
+                "example": "class A { }\nclass B extends A { }   // single\nclass C extends B { }   // multilevel\nclass D extends A { }   // hierarchical (B and D)\n// class E extends A, B { } // not allowed"
+            },
+            {
+                "id": 6,
+                "title": "final Classes and Methods",
+                "description": "A final class cannot be extended. A final method cannot be overridden.",
+                "example": "final class Utility { }\n// class MyUtil extends Utility { } // error\n\nclass Base {\n    final void show() { }\n}"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Which keyword is used to inherit a class?",
+                "options": [
+                    "implements",
+                    "extends",
+                    "inherits"
+                ],
+                "answer": "extends"
+            },
+            {
+                "question": "Does Java allow a class to extend two classes?",
+                "options": [
+                    "Yes",
+                    "No"
+                ],
+                "answer": "No"
+            },
+            {
+                "question": "What is the main idea of encapsulation?",
+                "options": [
+                    "Hiding data behind methods",
+                    "Creating many objects",
+                    "Using many classes"
+                ],
+                "answer": "Hiding data behind methods"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Create a BankAccount class with private balance and methods to deposit and withdraw safely.",
+                "hint": "Reject negative amounts and withdrawals bigger than the balance."
+            },
+            {
+                "task": "Create Vehicle, Car and Bike classes where Car and Bike override a describe() method.",
+                "hint": "Use extends and @Override."
+            }
+        ]
     }
 ]
