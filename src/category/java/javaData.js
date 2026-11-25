@@ -624,5 +624,87 @@ export let javaCourse = [
                 "hint": "fib(n) = fib(n - 1) + fib(n - 2), with fib(0) = 0 and fib(1) = 1."
             }
         ]
+    },
+    {
+        "id": 9,
+        "title": "Classes & Objects",
+        "description": "Start object-oriented programming with classes, objects, constructors, this and static.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "Class and Object",
+                "description": "A class is a blueprint that defines fields (data) and methods (behavior). An object is an instance created from that blueprint.",
+                "example": "class Car {\n    String brand;\n    int speed;\n\n    void drive() {\n        System.out.println(brand + \" is driving\");\n    }\n}\n\nCar c = new Car();\nc.brand = \"Tata\";\nc.drive();"
+            },
+            {
+                "id": 2,
+                "title": "Constructors",
+                "description": "A constructor runs when an object is created. It has the same name as the class and no return type.",
+                "example": "class Car {\n    String brand;\n\n    Car(String brand) {\n        this.brand = brand;\n    }\n}\n\nCar c = new Car(\"Mahindra\");"
+            },
+            {
+                "id": 3,
+                "title": "The this Keyword",
+                "description": "this refers to the current object. It separates fields from parameters with the same name and can call another constructor.",
+                "example": "class Point {\n    int x, y;\n    Point() { this(0, 0); }\n    Point(int x, int y) {\n        this.x = x;\n        this.y = y;\n    }\n}"
+            },
+            {
+                "id": 4,
+                "title": "static Members",
+                "description": "static fields and methods belong to the class, not to each object. All objects share one copy.",
+                "example": "class Student {\n    static int count = 0;\n    Student() { count++; }\n}\n\nnew Student();\nnew Student();\nSystem.out.println(Student.count); // 2"
+            },
+            {
+                "id": 5,
+                "title": "Access Modifiers",
+                "description": "private: only inside the class. default (no keyword): same package. protected: same package and subclasses. public: everywhere.",
+                "example": "public class Account {\n    private double balance;   // hidden\n    public void deposit(double amt) { balance += amt; }\n}"
+            },
+            {
+                "id": 6,
+                "title": "toString()",
+                "description": "Override toString() to control how an object is printed.",
+                "example": "class Book {\n    String title = \"Java Basics\";\n\n    @Override\n    public String toString() {\n        return \"Book: \" + title;\n    }\n}\n\nSystem.out.println(new Book()); // Book: Java Basics"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "What is an object?",
+                "options": [
+                    "A blueprint",
+                    "An instance of a class",
+                    "A method"
+                ],
+                "answer": "An instance of a class"
+            },
+            {
+                "question": "Which keyword refers to the current object?",
+                "options": [
+                    "self",
+                    "this",
+                    "super"
+                ],
+                "answer": "this"
+            },
+            {
+                "question": "A static field is shared by…",
+                "options": [
+                    "Only the first object",
+                    "All objects of the class",
+                    "No objects"
+                ],
+                "answer": "All objects of the class"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Create a Student class with name, roll number and marks, a constructor and a display method.",
+                "hint": "Use this.name = name inside the constructor."
+            },
+            {
+                "task": "Count how many objects of a class have been created.",
+                "hint": "Use a static counter that the constructor increments."
+            }
+        ]
     }
 ]
