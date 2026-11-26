@@ -787,5 +787,86 @@ export let javaCourse = [
                 "hint": "Use extends and @Override."
             }
         ]
+    },
+    {
+        "id": 11,
+        "title": "Polymorphism & Abstraction",
+        "description": "Write flexible code with polymorphism, abstract classes and interfaces.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "Polymorphism",
+                "description": "One reference type can point to objects of different classes. The method that runs depends on the actual object (runtime polymorphism).",
+                "example": "Animal a = new Dog();\na.sound(); // Dog's sound()\n\na = new Cat();\na.sound(); // Cat's sound()"
+            },
+            {
+                "id": 2,
+                "title": "Compile-time vs Runtime Polymorphism",
+                "description": "Method overloading is decided at compile time. Method overriding is decided at runtime.",
+                "example": "// compile time (overloading)\nprint(10);\nprint(\"ten\");\n\n// runtime (overriding)\nShape s = new Circle();\ns.draw();"
+            },
+            {
+                "id": 3,
+                "title": "Abstract Classes",
+                "description": "An abstract class cannot be instantiated. It can have abstract methods (no body) that subclasses must implement, plus normal methods.",
+                "example": "abstract class Shape {\n    abstract double area();\n    void info() { System.out.println(\"Area: \" + area()); }\n}\n\nclass Square extends Shape {\n    double side = 4;\n    double area() { return side * side; }\n}"
+            },
+            {
+                "id": 4,
+                "title": "Interfaces",
+                "description": "An interface defines what a class must do. A class implements it and can implement many interfaces.",
+                "example": "interface Payable {\n    void pay(double amount);\n}\n\nclass UpiPayment implements Payable {\n    public void pay(double amount) {\n        System.out.println(\"Paid \" + amount + \" via UPI\");\n    }\n}"
+            },
+            {
+                "id": 5,
+                "title": "Default and Static Interface Methods",
+                "description": "Since Java 8, interfaces can have default methods with a body and static helper methods.",
+                "example": "interface Greeter {\n    String name();\n    default void greet() {\n        System.out.println(\"Hello, \" + name());\n    }\n}"
+            },
+            {
+                "id": 6,
+                "title": "Abstract Class vs Interface",
+                "description": "Use an abstract class for closely related classes that share code and state. Use an interface for a capability that unrelated classes can share.",
+                "example": "abstract class Employee { }      // shared fields + code\ninterface Exportable { }         // capability\n\nclass Manager extends Employee implements Exportable { }"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Can you create an object of an abstract class with new?",
+                "options": [
+                    "Yes",
+                    "No"
+                ],
+                "answer": "No"
+            },
+            {
+                "question": "Which keyword does a class use to use an interface?",
+                "options": [
+                    "extends",
+                    "implements",
+                    "uses"
+                ],
+                "answer": "implements"
+            },
+            {
+                "question": "Method overriding is an example of…",
+                "options": [
+                    "Compile-time polymorphism",
+                    "Runtime polymorphism",
+                    "Encapsulation"
+                ],
+                "answer": "Runtime polymorphism"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Create an abstract Shape class with an abstract area() method and implement Circle and Rectangle.",
+                "hint": "Store them in a Shape[] array and print each area in a loop."
+            },
+            {
+                "task": "Create a Payment interface with UPI, Card and Cash implementations.",
+                "hint": "Call pay() through a Payment reference to see polymorphism."
+            }
+        ]
     }
 ]
