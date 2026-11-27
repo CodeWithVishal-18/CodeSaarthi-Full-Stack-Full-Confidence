@@ -868,5 +868,87 @@ export let javaCourse = [
                 "hint": "Call pay() through a Payment reference to see polymorphism."
             }
         ]
+    },
+    {
+        "id": 12,
+        "title": "Exception Handling",
+        "description": "Handle runtime errors gracefully with try, catch, finally, throw, throws and custom exceptions.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "What is an Exception?",
+                "description": "An exception is an error event that stops normal program flow, such as dividing by zero or reading a missing file.",
+                "example": "int a = 10 / 0; // ArithmeticException\nString s = null;\ns.length();     // NullPointerException"
+            },
+            {
+                "id": 2,
+                "title": "try-catch",
+                "description": "Put risky code in try. If an exception happens, the matching catch block handles it and the program continues.",
+                "example": "try {\n    int result = 10 / 0;\n} catch (ArithmeticException e) {\n    System.out.println(\"Cannot divide by zero\");\n}"
+            },
+            {
+                "id": 3,
+                "title": "finally",
+                "description": "The finally block always runs, whether an exception happened or not. It is used for cleanup.",
+                "example": "try {\n    System.out.println(\"Working\");\n} catch (Exception e) {\n    System.out.println(\"Error\");\n} finally {\n    System.out.println(\"Always runs\");\n}"
+            },
+            {
+                "id": 4,
+                "title": "Checked vs Unchecked Exceptions",
+                "description": "Checked exceptions (like IOException) must be handled or declared, or the code won't compile. Unchecked exceptions (RuntimeException and its subclasses) do not have to be.",
+                "example": "// checked: must handle or declare\nFileReader fr = new FileReader(\"data.txt\");\n\n// unchecked: compiles, may fail at runtime\nint[] a = new int[2];\na[5] = 1;"
+            },
+            {
+                "id": 5,
+                "title": "throw and throws",
+                "description": "throw raises an exception yourself. throws in a method signature says the method may pass an exception to its caller.",
+                "example": "static void withdraw(double amt) throws IllegalArgumentException {\n    if (amt <= 0) {\n        throw new IllegalArgumentException(\"Amount must be positive\");\n    }\n}"
+            },
+            {
+                "id": 6,
+                "title": "Custom Exceptions and try-with-resources",
+                "description": "Extend Exception to create your own exception type. try-with-resources closes files and connections automatically.",
+                "example": "class InsufficientBalanceException extends Exception {\n    InsufficientBalanceException(String msg) { super(msg); }\n}\n\ntry (BufferedReader br = new BufferedReader(new FileReader(\"a.txt\"))) {\n    System.out.println(br.readLine());\n}"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Which block always runs after try-catch?",
+                "options": [
+                    "catch",
+                    "finally",
+                    "throw"
+                ],
+                "answer": "finally"
+            },
+            {
+                "question": "Which of these is a checked exception?",
+                "options": [
+                    "NullPointerException",
+                    "IOException",
+                    "ArithmeticException"
+                ],
+                "answer": "IOException"
+            },
+            {
+                "question": "Which keyword is used to raise an exception yourself?",
+                "options": [
+                    "throws",
+                    "throw",
+                    "raise"
+                ],
+                "answer": "throw"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Read two numbers and divide them, handling division by zero and invalid input.",
+                "hint": "Catch ArithmeticException and NumberFormatException separately."
+            },
+            {
+                "task": "Create an InsufficientBalanceException and throw it when a withdrawal is too large.",
+                "hint": "class InsufficientBalanceException extends Exception."
+            }
+        ]
     }
 ]
