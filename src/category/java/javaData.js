@@ -950,5 +950,87 @@ export let javaCourse = [
                 "hint": "class InsufficientBalanceException extends Exception."
             }
         ]
+    },
+    {
+        "id": 13,
+        "title": "Collections Framework",
+        "description": "Store and manage groups of objects with List, Set, Map and their implementations.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "Collections Overview",
+                "description": "The Collections Framework gives ready-made data structures. List keeps order and allows duplicates. Set has no duplicates. Map stores key-value pairs.",
+                "example": "List<String> list = new ArrayList<>();\nSet<Integer> set = new HashSet<>();\nMap<String, Integer> map = new HashMap<>();"
+            },
+            {
+                "id": 2,
+                "title": "ArrayList",
+                "description": "A resizable array. Fast to read by index; grows automatically.",
+                "example": "List<String> fruits = new ArrayList<>();\nfruits.add(\"Apple\");\nfruits.add(\"Mango\");\nfruits.get(0);        // Apple\nfruits.remove(\"Apple\");\nfruits.size();        // 1"
+            },
+            {
+                "id": 3,
+                "title": "LinkedList",
+                "description": "A doubly linked list. Fast to add or remove at the start and end; slower to read by index.",
+                "example": "LinkedList<Integer> q = new LinkedList<>();\nq.addFirst(1);\nq.addLast(2);\nq.removeFirst(); // 1"
+            },
+            {
+                "id": 4,
+                "title": "HashSet and TreeSet",
+                "description": "HashSet stores unique items with no order. TreeSet stores unique items in sorted order.",
+                "example": "Set<String> tags = new HashSet<>(List.of(\"java\", \"sql\", \"java\"));\nSystem.out.println(tags.size()); // 2\n\nSet<Integer> sorted = new TreeSet<>(List.of(5, 1, 3));\nSystem.out.println(sorted); // [1, 3, 5]"
+            },
+            {
+                "id": 5,
+                "title": "HashMap",
+                "description": "Stores key-value pairs. Keys are unique; putting an existing key replaces its value.",
+                "example": "Map<String, Integer> stock = new HashMap<>();\nstock.put(\"pen\", 10);\nstock.put(\"book\", 5);\nstock.get(\"pen\");             // 10\nstock.getOrDefault(\"bag\", 0); // 0\n\nfor (Map.Entry<String, Integer> e : stock.entrySet()) {\n    System.out.println(e.getKey() + \" = \" + e.getValue());\n}"
+            },
+            {
+                "id": 6,
+                "title": "Sorting with Comparable and Comparator",
+                "description": "Comparable gives a class its natural order. Comparator defines a custom order without changing the class.",
+                "example": "List<Student> list = new ArrayList<>(students);\nlist.sort(Comparator.comparing(Student::getMarks).reversed());\n\nCollections.sort(names); // natural (alphabetical) order"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Which collection does not allow duplicate elements?",
+                "options": [
+                    "ArrayList",
+                    "HashSet",
+                    "LinkedList"
+                ],
+                "answer": "HashSet"
+            },
+            {
+                "question": "Which collection stores key-value pairs?",
+                "options": [
+                    "List",
+                    "Set",
+                    "Map"
+                ],
+                "answer": "Map"
+            },
+            {
+                "question": "Which Set keeps its elements sorted?",
+                "options": [
+                    "HashSet",
+                    "TreeSet",
+                    "LinkedHashSet"
+                ],
+                "answer": "TreeSet"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Count how many times each word appears in a sentence.",
+                "hint": "Use a HashMap<String, Integer> and getOrDefault(word, 0) + 1."
+            },
+            {
+                "task": "Remove duplicates from a list of numbers while keeping their original order.",
+                "hint": "new ArrayList<>(new LinkedHashSet<>(list))."
+            }
+        ]
     }
 ]
