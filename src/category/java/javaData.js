@@ -1099,5 +1099,87 @@ export let javaCourse = [
                 "hint": "<T extends Comparable<T>> T max(List<T> list)."
             }
         ]
+    },
+    {
+        "id": 15,
+        "title": "Lambdas & Streams",
+        "description": "Write concise functional-style code with lambda expressions, method references and the Stream API.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "Lambda Expressions",
+                "description": "A lambda is a short anonymous function: (parameters) -> expression. It implements a functional interface.",
+                "example": "Runnable r = () -> System.out.println(\"Running\");\nComparator<String> byLength = (a, b) -> a.length() - b.length();"
+            },
+            {
+                "id": 2,
+                "title": "Functional Interfaces",
+                "description": "An interface with exactly one abstract method. Common ones: Predicate (test), Function (apply), Consumer (accept), Supplier (get).",
+                "example": "Predicate<Integer> isEven = n -> n % 2 == 0;\nFunction<String, Integer> len = s -> s.length();\nConsumer<String> print = s -> System.out.println(s);\nSupplier<Double> random = () -> Math.random();"
+            },
+            {
+                "id": 3,
+                "title": "Method References",
+                "description": "A shorter way to write a lambda that only calls an existing method, using ::.",
+                "example": "names.forEach(System.out::println);\nnames.stream().map(String::toUpperCase);"
+            },
+            {
+                "id": 4,
+                "title": "Stream Basics: filter, map, collect",
+                "description": "A stream processes a collection step by step. filter keeps matching items, map transforms them, and collect gathers the result.",
+                "example": "List<Integer> nums = List.of(1, 2, 3, 4, 5, 6);\nList<Integer> evenSquares = nums.stream()\n    .filter(n -> n % 2 == 0)\n    .map(n -> n * n)\n    .collect(Collectors.toList()); // [4, 16, 36]"
+            },
+            {
+                "id": 5,
+                "title": "reduce, count and sorted",
+                "description": "reduce combines all items into one value. count counts them. sorted orders them.",
+                "example": "int sum = nums.stream().reduce(0, Integer::sum);\nlong bigOnes = nums.stream().filter(n -> n > 3).count();\nList<String> sorted = names.stream().sorted().toList();"
+            },
+            {
+                "id": 6,
+                "title": "Grouping with Collectors",
+                "description": "Collectors.groupingBy groups items by a key, which is great for reports.",
+                "example": "Map<String, List<Employee>> byDept = employees.stream()\n    .collect(Collectors.groupingBy(Employee::getDept));"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Which stream operation keeps only elements that match a condition?",
+                "options": [
+                    "map",
+                    "filter",
+                    "reduce"
+                ],
+                "answer": "filter"
+            },
+            {
+                "question": "How many abstract methods does a functional interface have?",
+                "options": [
+                    "Zero",
+                    "Exactly one",
+                    "Any number"
+                ],
+                "answer": "Exactly one"
+            },
+            {
+                "question": "What does String::toUpperCase represent?",
+                "options": [
+                    "A method reference",
+                    "A static field",
+                    "A constructor call"
+                ],
+                "answer": "A method reference"
+            }
+        ],
+        "practice": [
+            {
+                "task": "From a list of names, get the names longer than 4 letters in uppercase and sorted.",
+                "hint": "stream().filter(...).map(String::toUpperCase).sorted().toList()."
+            },
+            {
+                "task": "Find the average salary of employees in each department.",
+                "hint": "groupingBy(Employee::getDept, averagingDouble(Employee::getSalary))."
+            }
+        ]
     }
 ]
