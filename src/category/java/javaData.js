@@ -1032,5 +1032,72 @@ export let javaCourse = [
                 "hint": "new ArrayList<>(new LinkedHashSet<>(list))."
             }
         ]
+    },
+    {
+        "id": 14,
+        "title": "Generics",
+        "description": "Write type-safe, reusable classes and methods with generics.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "Why Generics?",
+                "description": "Generics let the compiler check types, so you avoid casts and ClassCastException at runtime.",
+                "example": "List names = new ArrayList();        // raw type, no checks\nList<String> safe = new ArrayList<>(); // only Strings allowed\nsafe.add(\"Asha\");\n// safe.add(10); // compile error"
+            },
+            {
+                "id": 2,
+                "title": "Generic Classes",
+                "description": "A class with a type parameter like <T> can work with any type chosen when it is used.",
+                "example": "class Box<T> {\n    private T value;\n    void set(T value) { this.value = value; }\n    T get() { return value; }\n}\n\nBox<Integer> b = new Box<>();\nb.set(42);"
+            },
+            {
+                "id": 3,
+                "title": "Generic Methods",
+                "description": "A method can declare its own type parameter before the return type.",
+                "example": "static <T> void printAll(List<T> items) {\n    for (T item : items) {\n        System.out.println(item);\n    }\n}"
+            },
+            {
+                "id": 4,
+                "title": "Bounded Types",
+                "description": "<T extends Number> limits T to Number or its subclasses, so you can call Number methods on it.",
+                "example": "static <T extends Number> double sum(List<T> nums) {\n    double total = 0;\n    for (T n : nums) total += n.doubleValue();\n    return total;\n}"
+            },
+            {
+                "id": 5,
+                "title": "Wildcards",
+                "description": "? means an unknown type. ? extends T reads values of T or its subtypes; ? super T accepts T or its supertypes.",
+                "example": "static void show(List<?> list) { }\nstatic double total(List<? extends Number> nums) { return 0; }\nstatic void addInts(List<? super Integer> list) { list.add(1); }"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "What is the main benefit of generics?",
+                "options": [
+                    "Faster programs",
+                    "Type safety checked at compile time",
+                    "Less memory"
+                ],
+                "answer": "Type safety checked at compile time"
+            },
+            {
+                "question": "What does <T extends Number> mean?",
+                "options": [
+                    "T can be any type",
+                    "T must be Number or a subclass of it",
+                    "T must be a String"
+                ],
+                "answer": "T must be Number or a subclass of it"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Create a generic Pair<K, V> class with getKey() and getValue().",
+                "hint": "class Pair<K, V> { private K key; private V value; }"
+            },
+            {
+                "task": "Write a generic method that returns the largest element in a list.",
+                "hint": "<T extends Comparable<T>> T max(List<T> list)."
+            }
+        ]
     }
 ]
