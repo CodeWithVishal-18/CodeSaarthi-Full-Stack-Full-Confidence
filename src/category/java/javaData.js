@@ -1248,5 +1248,87 @@ export let javaCourse = [
                 "hint": "Read line by line and use split(\"\\\\s+\") for words."
             }
         ]
+    },
+    {
+        "id": 17,
+        "title": "Multithreading",
+        "description": "Run tasks at the same time with threads, synchronization and the ExecutorService.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "What is a Thread?",
+                "description": "A thread is a separate path of execution. Multiple threads let a program do several things at once, like downloading while showing progress.",
+                "example": "System.out.println(Thread.currentThread().getName()); // main"
+            },
+            {
+                "id": 2,
+                "title": "Creating Threads",
+                "description": "Create a thread by extending Thread or, preferably, by passing a Runnable. Call start(), not run(), to begin a new thread.",
+                "example": "Thread t = new Thread(() -> {\n    for (int i = 1; i <= 3; i++) {\n        System.out.println(\"Worker \" + i);\n    }\n});\nt.start();"
+            },
+            {
+                "id": 3,
+                "title": "sleep and join",
+                "description": "Thread.sleep pauses the current thread. join makes one thread wait for another to finish.",
+                "example": "Thread t = new Thread(task);\nt.start();\nt.join(); // wait for t to finish\nThread.sleep(1000); // pause 1 second"
+            },
+            {
+                "id": 4,
+                "title": "Race Conditions and synchronized",
+                "description": "When threads change shared data at the same time, results can be wrong. synchronized lets only one thread run that code at a time.",
+                "example": "class Counter {\n    private int count = 0;\n    public synchronized void increment() {\n        count++;\n    }\n}"
+            },
+            {
+                "id": 5,
+                "title": "ExecutorService",
+                "description": "A thread pool reuses a fixed number of threads to run many tasks, which is better than creating threads by hand.",
+                "example": "ExecutorService pool = Executors.newFixedThreadPool(3);\nfor (int i = 1; i <= 5; i++) {\n    int id = i;\n    pool.submit(() -> System.out.println(\"Task \" + id));\n}\npool.shutdown();"
+            },
+            {
+                "id": 6,
+                "title": "CompletableFuture",
+                "description": "CompletableFuture runs work in the background and lets you chain what happens when it finishes.",
+                "example": "CompletableFuture.supplyAsync(() -> fetchPrice())\n    .thenApply(price -> price * 1.18)\n    .thenAccept(total -> System.out.println(\"Total: \" + total));"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Which method starts a new thread?",
+                "options": [
+                    "run()",
+                    "start()",
+                    "execute()"
+                ],
+                "answer": "start()"
+            },
+            {
+                "question": "What does synchronized prevent?",
+                "options": [
+                    "Compilation errors",
+                    "Several threads running the same code on shared data at once",
+                    "Memory leaks"
+                ],
+                "answer": "Several threads running the same code on shared data at once"
+            },
+            {
+                "question": "What does join() do?",
+                "options": [
+                    "Merges two threads",
+                    "Waits for a thread to finish",
+                    "Stops a thread"
+                ],
+                "answer": "Waits for a thread to finish"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Increment a shared counter 1000 times from two threads, first without and then with synchronized, and compare the results.",
+                "hint": "Use join() on both threads before printing the count."
+            },
+            {
+                "task": "Use an ExecutorService with 3 threads to process 10 tasks.",
+                "hint": "Executors.newFixedThreadPool(3), then submit and shutdown."
+            }
+        ]
     }
 ]
