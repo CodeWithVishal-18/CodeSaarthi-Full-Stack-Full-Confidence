@@ -1181,5 +1181,72 @@ export let javaCourse = [
                 "hint": "groupingBy(Employee::getDept, averagingDouble(Employee::getSalary))."
             }
         ]
+    },
+    {
+        "id": 16,
+        "title": "File Handling",
+        "description": "Read and write files with java.io and the modern java.nio.file API.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "The File Class",
+                "description": "File represents a path. You can check if it exists, create it, or delete it.",
+                "example": "File f = new File(\"notes.txt\");\nif (!f.exists()) {\n    f.createNewFile();\n}\nSystem.out.println(f.getAbsolutePath());"
+            },
+            {
+                "id": 2,
+                "title": "Writing with FileWriter",
+                "description": "FileWriter writes text to a file. Pass true as the second argument to append instead of overwrite.",
+                "example": "try (FileWriter fw = new FileWriter(\"notes.txt\", true)) {\n    fw.write(\"New line\\n\");\n}"
+            },
+            {
+                "id": 3,
+                "title": "Reading with BufferedReader",
+                "description": "BufferedReader reads text efficiently, one line at a time.",
+                "example": "try (BufferedReader br = new BufferedReader(new FileReader(\"notes.txt\"))) {\n    String line;\n    while ((line = br.readLine()) != null) {\n        System.out.println(line);\n    }\n}"
+            },
+            {
+                "id": 4,
+                "title": "java.nio.file.Files",
+                "description": "The Files class makes common tasks one line: read all lines, write lines, copy and delete.",
+                "example": "Path path = Path.of(\"notes.txt\");\nList<String> lines = Files.readAllLines(path);\nFiles.writeString(path, \"Hello\\n\", StandardOpenOption.APPEND);"
+            },
+            {
+                "id": 5,
+                "title": "Reading User Input with Scanner",
+                "description": "Scanner reads input from the keyboard or a file.",
+                "example": "Scanner sc = new Scanner(System.in);\nSystem.out.print(\"Enter name: \");\nString name = sc.nextLine();\nSystem.out.print(\"Enter age: \");\nint age = sc.nextInt();"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "How do you make FileWriter add to a file instead of overwriting it?",
+                "options": [
+                    "new FileWriter(\"a.txt\", true)",
+                    "new FileWriter(\"a.txt\", \"append\")",
+                    "FileWriter.append(\"a.txt\")"
+                ],
+                "answer": "new FileWriter(\"a.txt\", true)"
+            },
+            {
+                "question": "What does readLine() return at the end of the file?",
+                "options": [
+                    "An empty string",
+                    "null",
+                    "-1"
+                ],
+                "answer": "null"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Write a to-do app that saves tasks to a file and loads them when it starts.",
+                "hint": "Use Files.readAllLines and Files.write."
+            },
+            {
+                "task": "Count the number of lines, words and characters in a text file.",
+                "hint": "Read line by line and use split(\"\\\\s+\") for words."
+            }
+        ]
     }
 ]
