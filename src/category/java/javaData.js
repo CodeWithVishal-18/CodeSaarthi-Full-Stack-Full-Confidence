@@ -1330,5 +1330,87 @@ export let javaCourse = [
                 "hint": "Executors.newFixedThreadPool(3), then submit and shutdown."
             }
         ]
+    },
+    {
+        "id": 18,
+        "title": "JDBC",
+        "description": "Connect Java to a relational database and run SQL queries safely with JDBC.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "What is JDBC?",
+                "description": "JDBC (Java Database Connectivity) is the standard API to connect Java programs to databases like MySQL and PostgreSQL. Each database provides a driver.",
+                "example": "Java App -> JDBC API -> JDBC Driver -> Database"
+            },
+            {
+                "id": 2,
+                "title": "Connecting to a Database",
+                "description": "Add the database driver to your project, then open a Connection with a URL, username and password.",
+                "example": "String url = \"jdbc:mysql://localhost:3306/college\";\ntry (Connection con = DriverManager.getConnection(url, \"root\", \"password\")) {\n    System.out.println(\"Connected!\");\n}"
+            },
+            {
+                "id": 3,
+                "title": "PreparedStatement",
+                "description": "PreparedStatement uses ? placeholders for values. It is faster for repeated queries and prevents SQL injection.",
+                "example": "String sql = \"INSERT INTO students (name, marks) VALUES (?, ?)\";\ntry (PreparedStatement ps = con.prepareStatement(sql)) {\n    ps.setString(1, \"Asha\");\n    ps.setInt(2, 88);\n    ps.executeUpdate();\n}"
+            },
+            {
+                "id": 4,
+                "title": "Reading Results with ResultSet",
+                "description": "executeQuery returns a ResultSet. Move through rows with next() and read columns by name.",
+                "example": "String sql = \"SELECT name, marks FROM students WHERE marks > ?\";\ntry (PreparedStatement ps = con.prepareStatement(sql)) {\n    ps.setInt(1, 75);\n    ResultSet rs = ps.executeQuery();\n    while (rs.next()) {\n        System.out.println(rs.getString(\"name\") + \" \" + rs.getInt(\"marks\"));\n    }\n}"
+            },
+            {
+                "id": 5,
+                "title": "Transactions",
+                "description": "Turn off auto-commit to group several statements. commit saves them all; rollback undoes them all if something fails.",
+                "example": "con.setAutoCommit(false);\ntry {\n    debit.executeUpdate();\n    credit.executeUpdate();\n    con.commit();\n} catch (SQLException e) {\n    con.rollback();\n}"
+            },
+            {
+                "id": 6,
+                "title": "From JDBC to Spring Boot",
+                "description": "Plain JDBC needs a lot of repeated code. Spring Boot with Spring Data JPA builds on JDBC and removes most of it, which is the next step after Core Java.",
+                "example": "// Spring Data JPA (next course)\ninterface StudentRepository extends JpaRepository<Student, Long> {\n    List<Student> findByMarksGreaterThan(int marks);\n}"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Why should you use PreparedStatement instead of building SQL with string concatenation?",
+                "options": [
+                    "It prevents SQL injection",
+                    "It needs no database",
+                    "It returns HTML"
+                ],
+                "answer": "It prevents SQL injection"
+            },
+            {
+                "question": "Which method moves a ResultSet to the next row?",
+                "options": [
+                    "move()",
+                    "next()",
+                    "fetch()"
+                ],
+                "answer": "next()"
+            },
+            {
+                "question": "Which method undoes all changes in the current transaction?",
+                "options": [
+                    "commit()",
+                    "rollback()",
+                    "close()"
+                ],
+                "answer": "rollback()"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Build a small console app that can add, list, update and delete students in a MySQL table.",
+                "hint": "Use one PreparedStatement per operation and try-with-resources."
+            },
+            {
+                "task": "Transfer money between two accounts inside a transaction.",
+                "hint": "setAutoCommit(false), two updates, then commit or rollback."
+            }
+        ]
     }
 ]
