@@ -39,8 +39,8 @@ export const SyllabusData = {
       id: 6,
       title: "Java",
       description: "Backend programming with Java.",
-      route: "/sorryy",
-      status: "beta"
+      route: "/java",
+      status: "active"
     },
     {
       id: 7,
