@@ -66,5 +66,81 @@ export let springBootCourse = [
                 "hint": "Compare configuration and how the app is run."
             }
         ]
+    },
+    {
+        "id": 2,
+        "title": "Project Setup",
+        "description": "Create a Spring Boot project with Spring Initializr, understand its structure and run it.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "Spring Initializr",
+                "description": "start.spring.io generates a ready-to-run project. Choose Maven or Gradle, Java version, group, artifact and dependencies, then download and open it in your IDE.",
+                "example": "Project: Maven\nLanguage: Java\nSpring Boot: 3.x\nGroup: com.codesaarthi\nArtifact: studentapi\nDependencies: Spring Web, Spring Data JPA, MySQL Driver, Lombok"
+            },
+            {
+                "id": 2,
+                "title": "Project Structure",
+                "description": "Code goes in src/main/java, settings in src/main/resources and tests in src/test/java. pom.xml lists dependencies.",
+                "example": "studentapi/\n├── pom.xml\n└── src/\n    ├── main/\n    │   ├── java/com/codesaarthi/studentapi/\n    │   │   └── StudentapiApplication.java\n    │   └── resources/\n    │       └── application.properties\n    └── test/java/..."
+            },
+            {
+                "id": 3,
+                "title": "The Main Class",
+                "description": "@SpringBootApplication turns on auto-configuration and component scanning. SpringApplication.run starts the app.",
+                "example": "@SpringBootApplication\npublic class StudentapiApplication {\n    public static void main(String[] args) {\n        SpringApplication.run(StudentapiApplication.class, args);\n    }\n}"
+            },
+            {
+                "id": 4,
+                "title": "Running the App",
+                "description": "Run the main class from your IDE or use Maven. The app starts on port 8080 by default.",
+                "example": "./mvnw spring-boot:run\n\n// or build a jar and run it\n./mvnw clean package\njava -jar target/studentapi-0.0.1-SNAPSHOT.jar"
+            },
+            {
+                "id": 5,
+                "title": "Spring Boot DevTools",
+                "description": "DevTools restarts the app automatically when you change code, which speeds up development.",
+                "example": "<dependency>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-devtools</artifactId>\n    <scope>runtime</scope>\n    <optional>true</optional>\n</dependency>"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Which annotation marks the main Spring Boot class?",
+                "options": [
+                    "@SpringBootApplication",
+                    "@MainClass",
+                    "@EnableSpring"
+                ],
+                "answer": "@SpringBootApplication"
+            },
+            {
+                "question": "What is the default port of a Spring Boot web app?",
+                "options": [
+                    "3000",
+                    "8080",
+                    "5432"
+                ],
+                "answer": "8080"
+            },
+            {
+                "question": "Where do configuration files like application.properties go?",
+                "options": [
+                    "src/main/java",
+                    "src/main/resources",
+                    "src/test/java"
+                ],
+                "answer": "src/main/resources"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Generate a project on start.spring.io with Spring Web and run it locally.",
+                "hint": "Open http://localhost:8080 — a Whitelabel error page means the app is running."
+            },
+            {
+                "task": "Change the server port to 9090 and run the app again.",
+                "hint": "Add server.port=9090 to application.properties."
+            }
+        ]
     }
 ]
