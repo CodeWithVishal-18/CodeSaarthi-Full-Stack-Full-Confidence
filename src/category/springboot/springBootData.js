@@ -297,5 +297,87 @@ export let springBootCourse = [
                 "hint": "Use ${DB_PASSWORD} as the value."
             }
         ]
+    },
+    {
+        "id": 5,
+        "title": "REST Controllers",
+        "description": "Build REST APIs that handle HTTP requests and return JSON.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "@RestController",
+                "description": "A @RestController handles web requests and returns data (converted to JSON) instead of HTML pages.",
+                "example": "@RestController\npublic class HelloController {\n    @GetMapping(\"/hello\")\n    public String hello() {\n        return \"Hello from Spring Boot\";\n    }\n}"
+            },
+            {
+                "id": 2,
+                "title": "HTTP Method Mappings",
+                "description": "@GetMapping reads, @PostMapping creates, @PutMapping updates, @DeleteMapping deletes. @RequestMapping on the class sets a common base path.",
+                "example": "@RestController\n@RequestMapping(\"/api/students\")\npublic class StudentController {\n    @GetMapping            public List<Student> all() { ... }\n    @PostMapping           public Student create(...) { ... }\n    @PutMapping(\"/{id}\")    public Student update(...) { ... }\n    @DeleteMapping(\"/{id}\") public void delete(...) { ... }\n}"
+            },
+            {
+                "id": 3,
+                "title": "@PathVariable and @RequestParam",
+                "description": "@PathVariable reads a value from the URL path. @RequestParam reads a query parameter.",
+                "example": "// GET /api/students/5\n@GetMapping(\"/{id}\")\npublic Student one(@PathVariable Long id) { ... }\n\n// GET /api/students/search?city=Pune\n@GetMapping(\"/search\")\npublic List<Student> byCity(@RequestParam String city) { ... }"
+            },
+            {
+                "id": 4,
+                "title": "@RequestBody",
+                "description": "@RequestBody converts the JSON in the request body into a Java object.",
+                "example": "@PostMapping\npublic Student create(@RequestBody Student student) {\n    return service.save(student);\n}\n\n// Request body\n{ \"name\": \"Asha\", \"marks\": 88 }"
+            },
+            {
+                "id": 5,
+                "title": "ResponseEntity and Status Codes",
+                "description": "ResponseEntity lets you set the HTTP status and headers. Return 201 for created, 404 for not found, 204 for no content.",
+                "example": "@PostMapping\npublic ResponseEntity<Student> create(@RequestBody Student s) {\n    Student saved = service.save(s);\n    return ResponseEntity.status(HttpStatus.CREATED).body(saved);\n}\n\n@GetMapping(\"/{id}\")\npublic ResponseEntity<Student> one(@PathVariable Long id) {\n    return service.find(id)\n        .map(ResponseEntity::ok)\n        .orElse(ResponseEntity.notFound().build());\n}"
+            },
+            {
+                "id": 6,
+                "title": "Testing APIs with Postman or curl",
+                "description": "Use Postman, Thunder Client or curl to send requests to your API while developing.",
+                "example": "curl http://localhost:8080/api/students\n\ncurl -X POST http://localhost:8080/api/students \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"name\":\"Asha\",\"marks\":88}'"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Which annotation reads a value from the URL path like /students/5?",
+                "options": [
+                    "@RequestParam",
+                    "@PathVariable",
+                    "@RequestBody"
+                ],
+                "answer": "@PathVariable"
+            },
+            {
+                "question": "Which HTTP status code means a resource was created?",
+                "options": [
+                    "200",
+                    "201",
+                    "404"
+                ],
+                "answer": "201"
+            },
+            {
+                "question": "Which mapping is used to update an existing resource?",
+                "options": [
+                    "@GetMapping",
+                    "@PutMapping",
+                    "@PostMapping"
+                ],
+                "answer": "@PutMapping"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Build a /api/books API with endpoints to list, get by id, create, update and delete books (store them in a List for now).",
+                "hint": "Use @RequestMapping(\"/api/books\") on the class."
+            },
+            {
+                "task": "Return 404 when a book id does not exist.",
+                "hint": "ResponseEntity.notFound().build()."
+            }
+        ]
     }
 ]
