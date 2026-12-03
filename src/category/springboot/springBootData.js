@@ -142,5 +142,87 @@ export let springBootCourse = [
                 "hint": "Add server.port=9090 to application.properties."
             }
         ]
+    },
+    {
+        "id": 3,
+        "title": "Dependency Injection & IoC",
+        "description": "Understand how Spring creates and connects your objects (beans) using Inversion of Control and Dependency Injection.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "Inversion of Control (IoC)",
+                "description": "Instead of your code creating objects with new, the Spring container creates and manages them. These managed objects are called beans.",
+                "example": "// Without Spring\nEmailService email = new EmailService();\n\n// With Spring: the container creates EmailService\n// and gives it to whoever needs it"
+            },
+            {
+                "id": 2,
+                "title": "Stereotype Annotations",
+                "description": "@Component marks a class as a bean. @Service, @Repository and @Controller are specialized versions that also describe the class's role.",
+                "example": "@Component\nclass PdfGenerator { }\n\n@Service\nclass StudentService { }\n\n@Repository\ninterface StudentRepository { }\n\n@RestController\nclass StudentController { }"
+            },
+            {
+                "id": 3,
+                "title": "Constructor Injection",
+                "description": "The recommended way to inject dependencies. Spring passes the required beans into the constructor. Fields can be final and the class is easy to test.",
+                "example": "@Service\npublic class StudentService {\n    private final StudentRepository repo;\n\n    public StudentService(StudentRepository repo) {\n        this.repo = repo;\n    }\n}"
+            },
+            {
+                "id": 4,
+                "title": "@Autowired and Field Injection",
+                "description": "@Autowired on a field also injects a bean, but it hides dependencies and makes testing harder. Prefer constructor injection.",
+                "example": "@Service\npublic class ReportService {\n    @Autowired\n    private StudentRepository repo; // works, but not recommended\n}"
+            },
+            {
+                "id": 5,
+                "title": "@Configuration and @Bean",
+                "description": "Use @Bean methods in a @Configuration class to create beans from classes you cannot annotate, such as library classes.",
+                "example": "@Configuration\npublic class AppConfig {\n    @Bean\n    public RestTemplate restTemplate() {\n        return new RestTemplate();\n    }\n}"
+            },
+            {
+                "id": 6,
+                "title": "Bean Scopes",
+                "description": "By default a bean is a singleton: one shared instance. prototype creates a new instance every time it is requested.",
+                "example": "@Component\n@Scope(\"prototype\")\nclass ShoppingCart { }"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "What is the recommended way to inject dependencies?",
+                "options": [
+                    "Field injection",
+                    "Constructor injection",
+                    "Creating objects with new"
+                ],
+                "answer": "Constructor injection"
+            },
+            {
+                "question": "What is the default scope of a Spring bean?",
+                "options": [
+                    "prototype",
+                    "singleton",
+                    "request"
+                ],
+                "answer": "singleton"
+            },
+            {
+                "question": "Which annotation is used for the business-logic layer?",
+                "options": [
+                    "@Repository",
+                    "@Service",
+                    "@Bean"
+                ],
+                "answer": "@Service"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Create a NotificationService interface with Email and Sms implementations and inject one into a controller.",
+                "hint": "Use @Primary or @Qualifier to choose which implementation is injected."
+            },
+            {
+                "task": "Rewrite a class that uses @Autowired fields to use constructor injection.",
+                "hint": "Make the fields private final and add a constructor."
+            }
+        ]
     }
 ]
