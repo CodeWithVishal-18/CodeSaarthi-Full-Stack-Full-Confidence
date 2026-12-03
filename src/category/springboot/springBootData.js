@@ -224,5 +224,78 @@ export let springBootCourse = [
                 "hint": "Make the fields private final and add a constructor."
             }
         ]
+    },
+    {
+        "id": 4,
+        "title": "Configuration & Profiles",
+        "description": "Configure your app with application.properties or YAML, read values in code and switch settings with profiles.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "application.properties",
+                "description": "The main configuration file. It sets the port, database connection, logging and your own custom values.",
+                "example": "server.port=8080\nspring.datasource.url=jdbc:mysql://localhost:3306/college\nspring.datasource.username=root\nspring.datasource.password=secret\nlogging.level.root=INFO"
+            },
+            {
+                "id": 2,
+                "title": "application.yml",
+                "description": "YAML is an alternative format that groups related settings with indentation.",
+                "example": "server:\n  port: 8080\nspring:\n  datasource:\n    url: jdbc:mysql://localhost:3306/college\n    username: root"
+            },
+            {
+                "id": 3,
+                "title": "Reading Values with @Value",
+                "description": "@Value injects a single property into a field or constructor parameter. You can give a default after a colon.",
+                "example": "@Service\npublic class MailService {\n    @Value(\"${app.mail.from:noreply@example.com}\")\n    private String from;\n}"
+            },
+            {
+                "id": 4,
+                "title": "@ConfigurationProperties",
+                "description": "Bind a group of related properties to a class. This is cleaner than many @Value fields.",
+                "example": "@ConfigurationProperties(prefix = \"app.jwt\")\npublic record JwtProperties(String secret, long expiryMinutes) { }\n\n# application.properties\napp.jwt.secret=change-me\napp.jwt.expiry-minutes=60"
+            },
+            {
+                "id": 5,
+                "title": "Profiles",
+                "description": "Profiles let you keep separate settings for dev, test and prod in files like application-dev.properties. Activate one with spring.profiles.active.",
+                "example": "# application-dev.properties\nspring.datasource.url=jdbc:h2:mem:devdb\n\n# application-prod.properties\nspring.datasource.url=jdbc:mysql://prod-db:3306/college\n\n# choose one\nspring.profiles.active=dev"
+            },
+            {
+                "id": 6,
+                "title": "Environment Variables",
+                "description": "Never commit real passwords. Read secrets from environment variables instead.",
+                "example": "spring.datasource.password=${DB_PASSWORD}\n\n# set it before running\nexport DB_PASSWORD=mySecret"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Which annotation reads a single property value?",
+                "options": [
+                    "@Value",
+                    "@Property",
+                    "@Config"
+                ],
+                "answer": "@Value"
+            },
+            {
+                "question": "Which file holds settings for the prod profile?",
+                "options": [
+                    "prod.properties",
+                    "application-prod.properties",
+                    "application.prod"
+                ],
+                "answer": "application-prod.properties"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Create dev and prod profiles where dev uses an H2 in-memory database and prod uses MySQL.",
+                "hint": "Make application-dev.properties and application-prod.properties."
+            },
+            {
+                "task": "Move the database password out of application.properties into an environment variable.",
+                "hint": "Use ${DB_PASSWORD} as the value."
+            }
+        ]
     }
 ]
