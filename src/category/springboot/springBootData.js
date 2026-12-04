@@ -379,5 +379,78 @@ export let springBootCourse = [
                 "hint": "ResponseEntity.notFound().build()."
             }
         ]
+    },
+    {
+        "id": 6,
+        "title": "Layered Architecture",
+        "description": "Organize your app into controller, service and repository layers and use DTOs to shape API data.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "The Three Layers",
+                "description": "Controller handles HTTP. Service holds business logic. Repository talks to the database. Each layer only calls the one below it.",
+                "example": "Client -> Controller -> Service -> Repository -> Database"
+            },
+            {
+                "id": 2,
+                "title": "Package Structure",
+                "description": "Group classes by layer (or by feature for bigger apps) so the code is easy to navigate.",
+                "example": "com.codesaarthi.studentapi\n├── controller/StudentController.java\n├── service/StudentService.java\n├── repository/StudentRepository.java\n├── model/Student.java\n└── dto/StudentDto.java"
+            },
+            {
+                "id": 3,
+                "title": "Service Layer",
+                "description": "The service contains rules like validation, calculations and calling several repositories. Controllers should stay thin.",
+                "example": "@Service\npublic class StudentService {\n    private final StudentRepository repo;\n    public StudentService(StudentRepository repo) { this.repo = repo; }\n\n    public Student enroll(Student s) {\n        if (repo.existsByEmail(s.getEmail())) {\n            throw new IllegalStateException(\"Email already used\");\n        }\n        return repo.save(s);\n    }\n}"
+            },
+            {
+                "id": 4,
+                "title": "DTOs (Data Transfer Objects)",
+                "description": "A DTO is a simple class or record that defines exactly what the API sends or receives, so you don't expose your database entity directly.",
+                "example": "public record StudentResponse(Long id, String name, int marks) { }\n\npublic record CreateStudentRequest(String name, String email) { }"
+            },
+            {
+                "id": 5,
+                "title": "Mapping Entities to DTOs",
+                "description": "Convert between entities and DTOs in the service or a small mapper class. Libraries like MapStruct can generate this code.",
+                "example": "static StudentResponse toResponse(Student s) {\n    return new StudentResponse(s.getId(), s.getName(), s.getMarks());\n}"
+            },
+            {
+                "id": 6,
+                "title": "Lombok",
+                "description": "Lombok removes boilerplate by generating getters, setters, constructors and builders from annotations.",
+                "example": "@Data\n@NoArgsConstructor\n@AllArgsConstructor\n@Builder\npublic class Student {\n    private Long id;\n    private String name;\n}"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Which layer should contain business logic?",
+                "options": [
+                    "Controller",
+                    "Service",
+                    "Repository"
+                ],
+                "answer": "Service"
+            },
+            {
+                "question": "Why use DTOs instead of returning entities?",
+                "options": [
+                    "To control exactly what data the API exposes",
+                    "To make the database faster",
+                    "Because entities cannot be converted to JSON"
+                ],
+                "answer": "To control exactly what data the API exposes"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Refactor your books API into controller, service and repository packages.",
+                "hint": "Move logic out of the controller into BookService."
+            },
+            {
+                "task": "Create a BookResponse DTO that hides internal fields like createdBy.",
+                "hint": "Use a Java record and a toResponse() method."
+            }
+        ]
     }
 ]
