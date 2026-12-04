@@ -452,5 +452,93 @@ export let springBootCourse = [
                 "hint": "Use a Java record and a toResponse() method."
             }
         ]
+    },
+    {
+        "id": 7,
+        "title": "Spring Data JPA",
+        "description": "Save and query data in a relational database with entities and repositories, with almost no SQL.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "JPA and Hibernate",
+                "description": "JPA is the standard for mapping Java objects to database tables. Hibernate is the implementation Spring Boot uses by default. Spring Data JPA adds ready-made repositories.",
+                "example": "Java object (Entity) <-> JPA / Hibernate <-> Table row"
+            },
+            {
+                "id": 2,
+                "title": "Entities",
+                "description": "@Entity marks a class as a table. @Id marks the primary key and @GeneratedValue lets the database create it.",
+                "example": "@Entity\n@Table(name = \"students\")\npublic class Student {\n    @Id\n    @GeneratedValue(strategy = GenerationType.IDENTITY)\n    private Long id;\n\n    @Column(nullable = false)\n    private String name;\n\n    private int marks;\n}"
+            },
+            {
+                "id": 3,
+                "title": "JpaRepository",
+                "description": "Extend JpaRepository to get save, findById, findAll, deleteById, count and paging methods for free.",
+                "example": "public interface StudentRepository extends JpaRepository<Student, Long> { }\n\nrepo.save(student);\nrepo.findById(1L);\nrepo.findAll();\nrepo.deleteById(1L);"
+            },
+            {
+                "id": 4,
+                "title": "Derived Query Methods",
+                "description": "Spring builds the query from the method name, like findByName or findByMarksGreaterThan.",
+                "example": "List<Student> findByCity(String city);\nList<Student> findByMarksGreaterThan(int marks);\nOptional<Student> findByEmail(String email);\nboolean existsByEmail(String email);"
+            },
+            {
+                "id": 5,
+                "title": "@Query",
+                "description": "Write your own JPQL or native SQL query when a method name would be too long or complex.",
+                "example": "@Query(\"SELECT s FROM Student s WHERE s.marks BETWEEN :min AND :max\")\nList<Student> inRange(@Param(\"min\") int min, @Param(\"max\") int max);"
+            },
+            {
+                "id": 6,
+                "title": "Pagination and Sorting",
+                "description": "Pass a Pageable to get one page of results with sorting, instead of loading every row.",
+                "example": "Page<Student> page = repo.findAll(\n    PageRequest.of(0, 10, Sort.by(\"marks\").descending())\n);\npage.getContent();\npage.getTotalPages();"
+            },
+            {
+                "id": 7,
+                "title": "ddl-auto",
+                "description": "spring.jpa.hibernate.ddl-auto controls whether Hibernate creates or updates tables. Use update or create-drop while learning; use none with migrations (Flyway or Liquibase) in production.",
+                "example": "spring.jpa.hibernate.ddl-auto=update\nspring.jpa.show-sql=true"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Which annotation marks the primary key of an entity?",
+                "options": [
+                    "@Key",
+                    "@Id",
+                    "@Primary"
+                ],
+                "answer": "@Id"
+            },
+            {
+                "question": "What does findByMarksGreaterThan(int marks) do?",
+                "options": [
+                    "Nothing, it must be implemented manually",
+                    "Spring generates a query for students with marks above the value",
+                    "It sorts students by marks"
+                ],
+                "answer": "Spring generates a query for students with marks above the value"
+            },
+            {
+                "question": "Which JPA implementation does Spring Boot use by default?",
+                "options": [
+                    "Hibernate",
+                    "MyBatis",
+                    "JDBC Template"
+                ],
+                "answer": "Hibernate"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Connect your books API to MySQL using a Book entity and BookRepository.",
+                "hint": "Add the MySQL driver and spring.datasource settings."
+            },
+            {
+                "task": "Add an endpoint that returns books by author, sorted by title, 5 per page.",
+                "hint": "Page<Book> findByAuthor(String author, Pageable pageable)."
+            }
+        ]
     }
 ]
