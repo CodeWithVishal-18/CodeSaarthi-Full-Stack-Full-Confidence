@@ -540,5 +540,86 @@ export let springBootCourse = [
                 "hint": "Page<Book> findByAuthor(String author, Pageable pageable)."
             }
         ]
+    },
+    {
+        "id": 8,
+        "title": "Entity Relationships",
+        "description": "Model how tables relate with one-to-one, one-to-many, many-to-one and many-to-many mappings.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "@ManyToOne",
+                "description": "Many rows point to one parent row, for example many students belong to one department. This side holds the foreign key.",
+                "example": "@Entity\npublic class Student {\n    @Id @GeneratedValue\n    private Long id;\n\n    @ManyToOne\n    @JoinColumn(name = \"department_id\")\n    private Department department;\n}"
+            },
+            {
+                "id": 2,
+                "title": "@OneToMany",
+                "description": "The parent side of the same relationship. mappedBy points to the field on the child that owns the foreign key.",
+                "example": "@Entity\npublic class Department {\n    @Id @GeneratedValue\n    private Long id;\n\n    @OneToMany(mappedBy = \"department\")\n    private List<Student> students = new ArrayList<>();\n}"
+            },
+            {
+                "id": 3,
+                "title": "@OneToOne",
+                "description": "Each row links to exactly one row in another table, like a user and their profile.",
+                "example": "@Entity\npublic class User {\n    @OneToOne(cascade = CascadeType.ALL)\n    @JoinColumn(name = \"profile_id\")\n    private Profile profile;\n}"
+            },
+            {
+                "id": 4,
+                "title": "@ManyToMany",
+                "description": "Many rows on each side link to many on the other, using a join table. For example, students and courses.",
+                "example": "@ManyToMany\n@JoinTable(\n    name = \"enrollments\",\n    joinColumns = @JoinColumn(name = \"student_id\"),\n    inverseJoinColumns = @JoinColumn(name = \"course_id\")\n)\nprivate Set<Course> courses = new HashSet<>();"
+            },
+            {
+                "id": 5,
+                "title": "Fetch Types and N+1 Problem",
+                "description": "LAZY loads related data only when used; EAGER loads it immediately. Loading a list and then each item's relation one by one causes many queries (N+1). Use JOIN FETCH to load them together.",
+                "example": "@ManyToOne(fetch = FetchType.LAZY)\nprivate Department department;\n\n@Query(\"SELECT s FROM Student s JOIN FETCH s.department\")\nList<Student> findAllWithDepartment();"
+            },
+            {
+                "id": 6,
+                "title": "Cascade and Infinite JSON Loops",
+                "description": "cascade passes operations like save and delete to related entities. Two-way relationships can loop forever when converted to JSON, so return DTOs or use @JsonIgnore.",
+                "example": "@OneToMany(mappedBy = \"department\", cascade = CascadeType.ALL, orphanRemoval = true)\n@JsonIgnore\nprivate List<Student> students;"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "In a Student-Department relationship, which side usually holds the foreign key?",
+                "options": [
+                    "The @OneToMany side (Department)",
+                    "The @ManyToOne side (Student)",
+                    "Neither"
+                ],
+                "answer": "The @ManyToOne side (Student)"
+            },
+            {
+                "question": "What does a @ManyToMany relationship need in the database?",
+                "options": [
+                    "A join table",
+                    "Two primary keys in one column",
+                    "A view"
+                ],
+                "answer": "A join table"
+            },
+            {
+                "question": "Which fetch type loads related data only when it is accessed?",
+                "options": [
+                    "EAGER",
+                    "LAZY"
+                ],
+                "answer": "LAZY"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Model Department and Employee with a one-to-many relationship and an endpoint that lists employees of a department.",
+                "hint": "@ManyToOne on Employee, @OneToMany(mappedBy) on Department."
+            },
+            {
+                "task": "Model students enrolling in courses with @ManyToMany.",
+                "hint": "Use @JoinTable named enrollments."
+            }
+        ]
     }
 ]
