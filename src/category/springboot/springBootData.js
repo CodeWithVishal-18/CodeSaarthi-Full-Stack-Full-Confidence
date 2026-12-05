@@ -688,5 +688,72 @@ export let springBootCourse = [
                 "hint": "Handle MethodArgumentNotValidException."
             }
         ]
+    },
+    {
+        "id": 10,
+        "title": "Exception Handling",
+        "description": "Return consistent, helpful error responses from one central place with @RestControllerAdvice.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "Why Global Exception Handling?",
+                "description": "Without it, errors return a generic 500 page or stack trace. A global handler turns exceptions into clear JSON with the right status code.",
+                "example": "// Bad: 500 with a stack trace\n// Good:\n{ \"status\": 404, \"message\": \"Student 7 not found\" }"
+            },
+            {
+                "id": 2,
+                "title": "Custom Exceptions",
+                "description": "Create exceptions that describe your app's problems, like ResourceNotFoundException.",
+                "example": "public class ResourceNotFoundException extends RuntimeException {\n    public ResourceNotFoundException(String message) {\n        super(message);\n    }\n}\n\nStudent s = repo.findById(id)\n    .orElseThrow(() -> new ResourceNotFoundException(\"Student \" + id + \" not found\"));"
+            },
+            {
+                "id": 3,
+                "title": "@RestControllerAdvice and @ExceptionHandler",
+                "description": "A @RestControllerAdvice class catches exceptions thrown by any controller. Each @ExceptionHandler method handles one exception type.",
+                "example": "@RestControllerAdvice\npublic class GlobalExceptionHandler {\n\n    @ExceptionHandler(ResourceNotFoundException.class)\n    public ResponseEntity<ErrorResponse> notFound(ResourceNotFoundException ex) {\n        return ResponseEntity.status(HttpStatus.NOT_FOUND)\n            .body(new ErrorResponse(404, ex.getMessage()));\n    }\n}"
+            },
+            {
+                "id": 4,
+                "title": "A Standard Error Response",
+                "description": "Use one error shape for every error so frontend code can handle them the same way.",
+                "example": "public record ErrorResponse(\n    int status,\n    String message,\n    LocalDateTime timestamp\n) {\n    public ErrorResponse(int status, String message) {\n        this(status, message, LocalDateTime.now());\n    }\n}"
+            },
+            {
+                "id": 5,
+                "title": "Catch-all Handler",
+                "description": "Handle unexpected exceptions last, log them, and return a safe message without internal details.",
+                "example": "@ExceptionHandler(Exception.class)\npublic ResponseEntity<ErrorResponse> unexpected(Exception ex) {\n    log.error(\"Unexpected error\", ex);\n    return ResponseEntity.internalServerError()\n        .body(new ErrorResponse(500, \"Something went wrong\"));\n}"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Which annotation makes a class handle exceptions from all controllers?",
+                "options": [
+                    "@RestControllerAdvice",
+                    "@GlobalHandler",
+                    "@ErrorController"
+                ],
+                "answer": "@RestControllerAdvice"
+            },
+            {
+                "question": "Which status should a 'resource not found' error return?",
+                "options": [
+                    "400",
+                    "404",
+                    "500"
+                ],
+                "answer": "404"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Throw ResourceNotFoundException for unknown ids and return a 404 JSON error.",
+                "hint": "Use orElseThrow in the service and a handler in @RestControllerAdvice."
+            },
+            {
+                "task": "Add a catch-all handler that logs the error and returns a generic 500 message.",
+                "hint": "@ExceptionHandler(Exception.class)."
+            }
+        ]
     }
 ]
