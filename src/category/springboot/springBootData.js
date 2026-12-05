@@ -621,5 +621,72 @@ export let springBootCourse = [
                 "hint": "Use @JoinTable named enrollments."
             }
         ]
+    },
+    {
+        "id": 9,
+        "title": "Validation",
+        "description": "Reject bad input early with Bean Validation annotations and @Valid.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "Adding the Validation Starter",
+                "description": "Validation is not included in the web starter. Add spring-boot-starter-validation.",
+                "example": "<dependency>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-validation</artifactId>\n</dependency>"
+            },
+            {
+                "id": 2,
+                "title": "Constraint Annotations",
+                "description": "Put rules on DTO fields, such as @NotBlank, @Email, @Size, @Min, @Max and @Pattern.",
+                "example": "public record CreateStudentRequest(\n    @NotBlank String name,\n    @Email @NotBlank String email,\n    @Min(0) @Max(100) int marks,\n    @Size(min = 10, max = 10) String phone\n) { }"
+            },
+            {
+                "id": 3,
+                "title": "@Valid in Controllers",
+                "description": "@Valid before @RequestBody runs the checks. If any fail, Spring returns 400 Bad Request.",
+                "example": "@PostMapping\npublic ResponseEntity<StudentResponse> create(\n        @Valid @RequestBody CreateStudentRequest req) {\n    return ResponseEntity.status(201).body(service.create(req));\n}"
+            },
+            {
+                "id": 4,
+                "title": "Custom Error Messages",
+                "description": "Every constraint accepts a message so the client gets a clear reason.",
+                "example": "@NotBlank(message = \"Name is required\")\nString name;\n\n@Min(value = 18, message = \"Age must be at least 18\")\nint age;"
+            },
+            {
+                "id": 5,
+                "title": "Returning Field Errors",
+                "description": "Catch MethodArgumentNotValidException to send a clean map of field names to error messages.",
+                "example": "@ExceptionHandler(MethodArgumentNotValidException.class)\npublic ResponseEntity<Map<String, String>> onInvalid(MethodArgumentNotValidException ex) {\n    Map<String, String> errors = new HashMap<>();\n    ex.getBindingResult().getFieldErrors()\n        .forEach(e -> errors.put(e.getField(), e.getDefaultMessage()));\n    return ResponseEntity.badRequest().body(errors);\n}"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Which annotation triggers validation of a request body?",
+                "options": [
+                    "@Valid",
+                    "@Check",
+                    "@Validate"
+                ],
+                "answer": "@Valid"
+            },
+            {
+                "question": "What status code does Spring return when validation fails?",
+                "options": [
+                    "400 Bad Request",
+                    "404 Not Found",
+                    "500 Internal Server Error"
+                ],
+                "answer": "400 Bad Request"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Validate a registration request: name required, valid email, password at least 8 characters.",
+                "hint": "@NotBlank, @Email, @Size(min = 8)."
+            },
+            {
+                "task": "Return validation errors as { \"field\": \"message\" } JSON.",
+                "hint": "Handle MethodArgumentNotValidException."
+            }
+        ]
     }
 ]
