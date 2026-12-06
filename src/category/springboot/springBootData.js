@@ -755,5 +755,87 @@ export let springBootCourse = [
                 "hint": "@ExceptionHandler(Exception.class)."
             }
         ]
+    },
+    {
+        "id": 11,
+        "title": "Spring Security & JWT",
+        "description": "Protect your API with authentication, password hashing, role-based access and JWT tokens.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "Adding Spring Security",
+                "description": "Adding the security starter locks every endpoint by default and generates a temporary password in the logs.",
+                "example": "<dependency>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-security</artifactId>\n</dependency>"
+            },
+            {
+                "id": 2,
+                "title": "Authentication vs Authorization",
+                "description": "Authentication checks who you are (login). Authorization checks what you are allowed to do (roles and permissions).",
+                "example": "Authentication -> \"You are Asha\"\nAuthorization  -> \"Asha is an ADMIN, so she can delete students\""
+            },
+            {
+                "id": 3,
+                "title": "SecurityFilterChain",
+                "description": "Configure which URLs are public and which need login by defining a SecurityFilterChain bean.",
+                "example": "@Bean\nSecurityFilterChain security(HttpSecurity http) throws Exception {\n    http\n        .csrf(csrf -> csrf.disable())\n        .authorizeHttpRequests(auth -> auth\n            .requestMatchers(\"/api/auth/**\").permitAll()\n            .requestMatchers(HttpMethod.DELETE, \"/api/**\").hasRole(\"ADMIN\")\n            .anyRequest().authenticated())\n        .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS));\n    return http.build();\n}"
+            },
+            {
+                "id": 4,
+                "title": "Password Hashing",
+                "description": "Never store plain passwords. Hash them with BCrypt before saving and compare hashes on login.",
+                "example": "@Bean\nPasswordEncoder passwordEncoder() {\n    return new BCryptPasswordEncoder();\n}\n\nuser.setPassword(passwordEncoder.encode(rawPassword));"
+            },
+            {
+                "id": 5,
+                "title": "UserDetailsService",
+                "description": "Tell Spring Security how to load a user from your database by implementing UserDetailsService.",
+                "example": "@Service\npublic class AppUserDetailsService implements UserDetailsService {\n    private final UserRepository repo;\n    public AppUserDetailsService(UserRepository repo) { this.repo = repo; }\n\n    public UserDetails loadUserByUsername(String email) {\n        return repo.findByEmail(email)\n            .orElseThrow(() -> new UsernameNotFoundException(email));\n    }\n}"
+            },
+            {
+                "id": 6,
+                "title": "JWT Authentication",
+                "description": "After login the server returns a signed JWT. The client sends it in the Authorization header on every request, and a filter checks it. No server session is needed.",
+                "example": "1. POST /api/auth/login  { email, password }\n2. Server returns        { \"token\": \"eyJhbGciOi...\" }\n3. Client sends          Authorization: Bearer eyJhbGciOi...\n4. JWT filter validates the token and sets the logged-in user"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Which checks what a logged-in user is allowed to do?",
+                "options": [
+                    "Authentication",
+                    "Authorization",
+                    "Encryption"
+                ],
+                "answer": "Authorization"
+            },
+            {
+                "question": "Which encoder is commonly used to hash passwords in Spring Security?",
+                "options": [
+                    "Base64Encoder",
+                    "BCryptPasswordEncoder",
+                    "MD5Encoder"
+                ],
+                "answer": "BCryptPasswordEncoder"
+            },
+            {
+                "question": "Where does the client usually send a JWT?",
+                "options": [
+                    "In the URL",
+                    "In the Authorization header as Bearer <token>",
+                    "In the request body of every call"
+                ],
+                "answer": "In the Authorization header as Bearer <token>"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Add register and login endpoints that store BCrypt-hashed passwords.",
+                "hint": "Permit /api/auth/** and protect everything else."
+            },
+            {
+                "task": "Allow only ADMIN users to delete records.",
+                "hint": ".requestMatchers(HttpMethod.DELETE, \"/api/**\").hasRole(\"ADMIN\")."
+            }
+        ]
     }
 ]
