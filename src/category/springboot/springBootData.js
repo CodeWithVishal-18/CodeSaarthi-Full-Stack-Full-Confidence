@@ -837,5 +837,78 @@ export let springBootCourse = [
                 "hint": ".requestMatchers(HttpMethod.DELETE, \"/api/**\").hasRole(\"ADMIN\")."
             }
         ]
+    },
+    {
+        "id": 12,
+        "title": "Testing",
+        "description": "Test services and controllers with JUnit 5, Mockito and Spring Boot's test support.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "spring-boot-starter-test",
+                "description": "Included in every new project. It brings JUnit 5, Mockito, AssertJ and Spring's testing tools.",
+                "example": "<dependency>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-test</artifactId>\n    <scope>test</scope>\n</dependency>"
+            },
+            {
+                "id": 2,
+                "title": "Unit Testing with JUnit 5",
+                "description": "A unit test checks one class in isolation. Use @Test and assertions.",
+                "example": "class GradeCalculatorTest {\n    @Test\n    void returnsAForHighMarks() {\n        assertEquals(\"A\", GradeCalculator.grade(92));\n    }\n}"
+            },
+            {
+                "id": 3,
+                "title": "Mocking with Mockito",
+                "description": "Mock dependencies like repositories so you test only the service logic, without a database.",
+                "example": "@ExtendWith(MockitoExtension.class)\nclass StudentServiceTest {\n    @Mock StudentRepository repo;\n    @InjectMocks StudentService service;\n\n    @Test\n    void rejectsDuplicateEmail() {\n        when(repo.existsByEmail(\"a@x.com\")).thenReturn(true);\n        assertThrows(IllegalStateException.class,\n            () -> service.enroll(new Student(\"Asha\", \"a@x.com\")));\n    }\n}"
+            },
+            {
+                "id": 4,
+                "title": "@WebMvcTest and MockMvc",
+                "description": "@WebMvcTest loads only the web layer. MockMvc sends fake HTTP requests and checks the response.",
+                "example": "@WebMvcTest(StudentController.class)\nclass StudentControllerTest {\n    @Autowired MockMvc mvc;\n    @MockitoBean StudentService service;\n\n    @Test\n    void returns404ForUnknownStudent() throws Exception {\n        when(service.find(9L)).thenReturn(Optional.empty());\n        mvc.perform(get(\"/api/students/9\"))\n           .andExpect(status().isNotFound());\n    }\n}"
+            },
+            {
+                "id": 5,
+                "title": "@DataJpaTest",
+                "description": "@DataJpaTest starts only JPA with an in-memory database to test repositories and queries.",
+                "example": "@DataJpaTest\nclass StudentRepositoryTest {\n    @Autowired StudentRepository repo;\n\n    @Test\n    void findsByCity() {\n        repo.save(new Student(\"Asha\", \"Pune\"));\n        assertEquals(1, repo.findByCity(\"Pune\").size());\n    }\n}"
+            },
+            {
+                "id": 6,
+                "title": "@SpringBootTest",
+                "description": "@SpringBootTest starts the whole application for integration tests. It is slower, so use it for a few end-to-end checks.",
+                "example": "@SpringBootTest\nclass StudentapiApplicationTests {\n    @Test\n    void contextLoads() { }\n}"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Which annotation loads only the web layer for controller tests?",
+                "options": [
+                    "@SpringBootTest",
+                    "@WebMvcTest",
+                    "@DataJpaTest"
+                ],
+                "answer": "@WebMvcTest"
+            },
+            {
+                "question": "Why mock a repository in a service test?",
+                "options": [
+                    "To test the service logic without a real database",
+                    "To make the database faster",
+                    "Because repositories cannot be tested"
+                ],
+                "answer": "To test the service logic without a real database"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Write unit tests for your service covering the success case and one error case.",
+                "hint": "Use @Mock for the repository and assertThrows for the error."
+            },
+            {
+                "task": "Write a MockMvc test that checks POST with invalid data returns 400.",
+                "hint": "mvc.perform(post(...).contentType(APPLICATION_JSON).content(json))."
+            }
+        ]
     }
 ]
