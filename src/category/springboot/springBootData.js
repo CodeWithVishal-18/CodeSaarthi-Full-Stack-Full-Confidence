@@ -910,5 +910,77 @@ export let springBootCourse = [
                 "hint": "mvc.perform(post(...).contentType(APPLICATION_JSON).content(json))."
             }
         ]
+    },
+    {
+        "id": 13,
+        "title": "Connecting a React Frontend",
+        "description": "Call your Spring Boot API from a React app: CORS, fetching data, sending JSON and passing JWT tokens.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "CORS",
+                "description": "Browsers block requests from one origin (http://localhost:3000) to another (http://localhost:8080) unless the server allows it. Configure CORS in Spring Boot.",
+                "example": "@Configuration\npublic class CorsConfig implements WebMvcConfigurer {\n    @Override\n    public void addCorsMappings(CorsRegistry registry) {\n        registry.addMapping(\"/api/**\")\n            .allowedOrigins(\"http://localhost:3000\")\n            .allowedMethods(\"GET\", \"POST\", \"PUT\", \"DELETE\");\n    }\n}"
+            },
+            {
+                "id": 2,
+                "title": "Fetching Data in React",
+                "description": "Use fetch (or axios) inside useEffect to load data when a component mounts.",
+                "example": "useEffect(() => {\n  fetch(\"http://localhost:8080/api/students\")\n    .then(res => res.json())\n    .then(data => setStudents(data));\n}, []);"
+            },
+            {
+                "id": 3,
+                "title": "Sending JSON from React",
+                "description": "Send POST and PUT requests with a JSON body and the Content-Type header.",
+                "example": "await fetch(\"http://localhost:8080/api/students\", {\n  method: \"POST\",\n  headers: { \"Content-Type\": \"application/json\" },\n  body: JSON.stringify({ name: \"Asha\", marks: 88 })\n});"
+            },
+            {
+                "id": 4,
+                "title": "Sending the JWT",
+                "description": "After login, store the token and add it to the Authorization header of protected requests.",
+                "example": "const token = localStorage.getItem(\"token\");\n\nfetch(\"http://localhost:8080/api/students\", {\n  headers: { Authorization: `Bearer ${token}` }\n});"
+            },
+            {
+                "id": 5,
+                "title": "Handling API Errors",
+                "description": "fetch does not throw on 4xx or 5xx, so check res.ok and show the server's error message.",
+                "example": "const res = await fetch(url, options);\nif (!res.ok) {\n  const err = await res.json();\n  throw new Error(err.message || \"Request failed\");\n}"
+            },
+            {
+                "id": 6,
+                "title": "API Base URL per Environment",
+                "description": "Keep the backend URL in an environment variable so dev and production can use different servers.",
+                "example": "// .env\nREACT_APP_API_URL=http://localhost:8080\n\nfetch(`${process.env.REACT_APP_API_URL}/api/students`);"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Why does the browser block requests from localhost:3000 to localhost:8080 by default?",
+                "options": [
+                    "Because of CORS (different origins)",
+                    "Because port 8080 is closed",
+                    "Because React cannot send requests"
+                ],
+                "answer": "Because of CORS (different origins)"
+            },
+            {
+                "question": "Does fetch throw an error for a 404 response?",
+                "options": [
+                    "Yes",
+                    "No, you must check res.ok"
+                ],
+                "answer": "No, you must check res.ok"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Build a React page that lists students from your API and has a form to add one.",
+                "hint": "fetch in useEffect for the list, POST on form submit, then reload the list."
+            },
+            {
+                "task": "Add login to the React app and send the JWT with every protected request.",
+                "hint": "Save the token in state or localStorage after login."
+            }
+        ]
     }
 ]
