@@ -982,5 +982,87 @@ export let springBootCourse = [
                 "hint": "Save the token in state or localStorage after login."
             }
         ]
+    },
+    {
+        "id": 14,
+        "title": "Deployment",
+        "description": "Prepare your app for production with Actuator, logging, a runnable jar, Docker and environment-based configuration.",
+        "topics": [
+            {
+                "id": 1,
+                "title": "Building a Jar",
+                "description": "Spring Boot packages the app and its server into one runnable jar.",
+                "example": "./mvnw clean package -DskipTests\njava -jar target/studentapi-0.0.1-SNAPSHOT.jar --spring.profiles.active=prod"
+            },
+            {
+                "id": 2,
+                "title": "Spring Boot Actuator",
+                "description": "Actuator adds endpoints for health checks and metrics, used by servers and monitoring tools.",
+                "example": "<dependency>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-actuator</artifactId>\n</dependency>\n\nmanagement.endpoints.web.exposure.include=health,info\n\n// GET /actuator/health -> { \"status\": \"UP\" }"
+            },
+            {
+                "id": 3,
+                "title": "Logging",
+                "description": "Spring Boot uses SLF4J with Logback. Log important events at the right level instead of using System.out.",
+                "example": "private static final Logger log = LoggerFactory.getLogger(StudentService.class);\n\nlog.info(\"Enrolled student {}\", student.getId());\nlog.warn(\"Low marks for {}\", student.getName());\nlog.error(\"Payment failed\", ex);"
+            },
+            {
+                "id": 4,
+                "title": "Dockerizing the App",
+                "description": "A Dockerfile packages the jar with a Java runtime so it runs the same everywhere.",
+                "example": "FROM eclipse-temurin:21-jre\nWORKDIR /app\nCOPY target/studentapi-0.0.1-SNAPSHOT.jar app.jar\nEXPOSE 8080\nENTRYPOINT [\"java\", \"-jar\", \"app.jar\"]\n\n// docker build -t studentapi .\n// docker run -p 8080:8080 -e DB_PASSWORD=secret studentapi"
+            },
+            {
+                "id": 5,
+                "title": "Docker Compose with a Database",
+                "description": "docker-compose runs the app and its database together with one command.",
+                "example": "services:\n  db:\n    image: mysql:8\n    environment:\n      MYSQL_DATABASE: college\n      MYSQL_ROOT_PASSWORD: secret\n  api:\n    build: .\n    ports:\n      - \"8080:8080\"\n    environment:\n      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/college\n      SPRING_DATASOURCE_PASSWORD: secret\n    depends_on:\n      - db"
+            },
+            {
+                "id": 6,
+                "title": "Production Checklist",
+                "description": "Before going live: use the prod profile, keep secrets in environment variables, set ddl-auto to none with migrations, enable HTTPS, restrict CORS to your real domain, and expose only safe Actuator endpoints.",
+                "example": "spring.profiles.active=prod\nspring.jpa.hibernate.ddl-auto=none\nspring.datasource.password=${DB_PASSWORD}\nmanagement.endpoints.web.exposure.include=health"
+            }
+        ],
+        "quiz": [
+            {
+                "question": "Which Actuator endpoint shows whether the app is running?",
+                "options": [
+                    "/actuator/health",
+                    "/actuator/status",
+                    "/health-check"
+                ],
+                "answer": "/actuator/health"
+            },
+            {
+                "question": "Where should production database passwords be kept?",
+                "options": [
+                    "In application.properties committed to Git",
+                    "In environment variables or a secrets manager",
+                    "In the React app"
+                ],
+                "answer": "In environment variables or a secrets manager"
+            },
+            {
+                "question": "What does Docker Compose help you do?",
+                "options": [
+                    "Run several containers, like the app and its database, together",
+                    "Compile Java code",
+                    "Write SQL queries"
+                ],
+                "answer": "Run several containers, like the app and its database, together"
+            }
+        ],
+        "practice": [
+            {
+                "task": "Package your API as a jar and run it with the prod profile.",
+                "hint": "java -jar app.jar --spring.profiles.active=prod."
+            },
+            {
+                "task": "Write a docker-compose.yml that runs your API with MySQL.",
+                "hint": "Use the service name db as the database host in the JDBC URL."
+            }
+        ]
     }
 ]
