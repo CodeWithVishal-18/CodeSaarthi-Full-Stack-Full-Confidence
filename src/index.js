@@ -15,6 +15,7 @@ import HTML from './category/html/HTML.jsx';
 import CSS from './category/css/CSS.jsx';
 import JavaScript from './category/javascript/JavaScript.jsx';
 import Java from './category/java/Java.jsx';
+import SpringBoot from './category/springboot/SpringBoot.jsx';
 import WorkingWindow from './WorkingWindow.jsx';
 import LogicBuilding from './category/logicBuilding/LogicBuilding.jsx';
 
@@ -28,6 +29,7 @@ let routes = createBrowserRouter([
       { path: "javascript/:topicSlug?", element: <JavaScript /> },
       { path: "sql/:topicSlug?", element: <SQL /> },
       { path: "java/:topicSlug?", element: <Java /> },
+      { path: "springboot/:topicSlug?", element: <SpringBoot /> },
       { path: "sqlcheatsheet", element: <SQLCheatsheat /> },
       { path: "logic_building", element: <LogicBuilding /> },
       { path: "sorryy", element: <WorkingWindow /> },
