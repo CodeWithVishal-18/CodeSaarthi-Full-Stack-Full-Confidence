@@ -46,8 +46,8 @@ export const SyllabusData = {
       id: 7,
       title: "SpringBoot",
       description: "Backend Development with SpringBoot.",
-      route: "/sorryy",
-      status: "beta"
+      route: "/springboot",
+      status: "active"
     }
   ]
 }
