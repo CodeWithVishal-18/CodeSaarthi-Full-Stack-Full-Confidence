@@ -14,6 +14,7 @@ import ThemeProvider from './hooks/ThemeContext.js';
 import HTML from './category/html/HTML.jsx';
 import CSS from './category/css/CSS.jsx';
 import JavaScript from './category/javascript/JavaScript.jsx';
+import ReactCourse from './category/react/ReactCourse.jsx';
 import Java from './category/java/Java.jsx';
 import SpringBoot from './category/springboot/SpringBoot.jsx';
 import WorkingWindow from './WorkingWindow.jsx';
@@ -27,6 +28,7 @@ let routes = createBrowserRouter([
       { path: "html/:topicSlug?", element: <HTML /> },
       { path: "css/:topicSlug?", element: <CSS /> },
       { path: "javascript/:topicSlug?", element: <JavaScript /> },
+      { path: "react/:topicSlug?", element: <ReactCourse /> },
       { path: "sql/:topicSlug?", element: <SQL /> },
       { path: "java/:topicSlug?", element: <Java /> },
       { path: "springboot/:topicSlug?", element: <SpringBoot /> },

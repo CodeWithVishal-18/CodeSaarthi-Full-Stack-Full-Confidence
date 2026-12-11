@@ -25,8 +25,8 @@ export const SyllabusData = {
       id: 4,
       title: "React",
       description: "Build modern UI using components.",
-      route: "/sorryy",
-      status: "beta"
+      route: "/react",
+      status: "active"
     },
     {
       id: 5,
