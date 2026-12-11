@@ -1,8 +1,7 @@
-import React, { memo, useContext, useState } from 'react'
-import { ThemeContext } from '../../hooks/ThemeContext';
+import React, { memo, useState } from 'react'
+import CodeBlock from '../CodeBlock';
 
 let LogicCard = memo(({ problem }) => {
-    let { theme } = useContext(ThemeContext);
     let [open, setOpen] = useState(false);
     let [showUnlock, setShowUnlock] = useState(false);
     let [selected, setSelected] = useState("");
@@ -16,23 +15,19 @@ let LogicCard = memo(({ problem }) => {
             alert("Wrong answer! Try again.")
         }
     }
-    let copyCode = (code) => {
-        navigator.clipboard.writeText(code)
-        alert("Command copied!")
-    }
 
     return (
-        <div className={`card mb-4 shadow-sm border-0 ${theme === "dark" ? "bg-dark text-light" : "bg-white text-dark"}`}>
+        <div className="card no-lift mb-4">
             <div className="card-body">
                 <div onClick={() => setOpen(!open)} style={{ cursor: "pointer" }}>
                     <div className="d-flex justify-content-between align-items-center" >
                         <h5 className="fw-bold mb-0">Q. {problem?.title}</h5>
                         <div>
                             {problem?.difficulty && (
-                                <span className={`badge me-2 ${problem.difficulty === "Easy" ? "bg-success" : problem.difficulty === "Medium" ? "bg-warning text-dark" : "bg-danger"}`}> {problem.difficulty} </span>
+                                <span className={`pill me-2 ${problem.difficulty === "Easy" ? "accent-mint" : problem.difficulty === "Medium" ? "accent-yellow" : "accent-pink"}`}> {problem.difficulty} </span>
                             )}
                             {problem?.category && (
-                                <span className="badge bg-primary">{problem.category}</span>
+                                <span className="pill accent-violet">{problem.category}</span>
                             )}
                         </div>
                     </div>
@@ -48,7 +43,7 @@ let LogicCard = memo(({ problem }) => {
                             <h6 className="fw-semibold">Examples:</h6>
                             {problem?.examples?.length > 0 ? (
                                 problem.examples.map((ex, i) => (
-                                    <div key={i} className={`p-2 rounded mb-2 ${theme === "dark" ? "bg-black" : "bg-light border"}`} >
+                                    <div key={i} className="output-box mb-2" >
                                         <p className="mb-1"><strong>Input:</strong> {ex.input}</p>
                                         <div><strong>Output:</strong> <pre><code>{ex.output}</code></pre></div>
                                     </div>
@@ -90,19 +85,10 @@ let LogicCard = memo(({ problem }) => {
                             </div>
                         )}
                         {showSolution && (
-                            <>
-                                <div className={`mt-3 p-3 rounded ${theme === "dark" ? "bg-black" : "bg-light border"}`}>
-                                    <h6 className="fw-semibold"><i className="bi bi-star-fill text-info"></i> Solution</h6>
-                                    <div className={`d-flex justify-content-between align-items-start ${theme === "dark" ? "bg-black" : "bg-light"}`}>
-                                        <pre className={`mb-0 overflow-auto ${theme === "dark" ? "text-warning" : "fw-semibold text-danger"}`}>
-                                            <code>{problem?.solution}</code>
-                                        </pre>
-                                        <button className={`btn btn-sm ${theme === "dark" ? "btn-outline-light" : "btn-outline-dark"} border-0 ms-3`} onClick={() => copyCode(problem.solution)}>
-                                            <i className="bi bi-clipboard"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                            </>
+                            <div className="mt-3">
+                                <h6><i className="bi bi-star-fill text-info"></i> Solution</h6>
+                                <CodeBlock code={problem?.solution} />
+                            </div>
                         )}
                     </>
                 )}

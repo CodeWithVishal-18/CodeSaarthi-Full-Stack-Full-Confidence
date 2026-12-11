@@ -6,7 +6,7 @@ let ReactCourse = () => (
     <CoursePage
         course={reactCourse}
         heading="React Topics"
-        icon={<i className="bi bi-filetype-jsx" style={{ color: "#61dafb" }}></i>}
+        icon={<i className="bi bi-filetype-jsx text-info"></i>}
         basePath="/react"
     />
 )

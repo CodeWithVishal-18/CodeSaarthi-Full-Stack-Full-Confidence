@@ -4,31 +4,21 @@ import { ThemeContext } from './hooks/ThemeContext'
 
 let Navbar = memo(() => {
     let { theme, setTheme } = useContext(ThemeContext)
+    let other = theme === "dark" ? "light" : "dark"
     return (
-        <div>
-            <nav className="navbar navbar-expand-lg bg-secondary-subtle fixed-top">
-                <div className="container-fluid">
-                    <Link className="navbar-brand" to={"/"}><span className='codeColorLogo'>Code</span><span className='saarthiColorLogo'>Saarthi</span></Link>
-                    <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"  aria-label="Toggle navigation">
-                        <span className="navbar-toggler-icon"></span>
-                    </button>
-                    <div className="collapse navbar-collapse" id="navbarSupportedContent">
-                        <ul className="navbar-nav me-auto mb-2 mb-lg-0">
-                            <li className="nav-item">
-                                <Link className="nav-link active" aria-current="page" to={"/"}>Home</Link>
-                            </li>
-                        </ul>
-                        <span style={{ cursor: "pointer" }} onClick={() => setTheme(theme === "dark" ? "light" : "dark")} className='me-5'>
-                            {theme === "dark" ? (
-                                <i className="bi bi-brightness-high text-warning fs-4"></i>
-                            ) : (
-                                <i className="bi bi-moon fs-4"></i>
-                            )}
-                        </span>
-                    </div>
-                </div>
-            </nav>
-        </div>
+        <nav className="navbar navbar-expand site-nav fixed-top">
+            <div className="container-fluid">
+                <Link className="navbar-brand" to={"/"}><span className='codeColorLogo'>Code</span><span className='saarthiColorLogo'>Saarthi</span></Link>
+                <ul className="navbar-nav me-auto">
+                    <li className="nav-item">
+                        <Link className="nav-link active fw-semibold" to={"/"}>Home</Link>
+                    </li>
+                </ul>
+                <button className="theme-toggle" aria-label={`Switch to ${other} mode`} onClick={() => setTheme(other)}>
+                    <i className={`bi ${theme === "dark" ? "bi-brightness-high-fill" : "bi-moon-stars-fill"} fs-5`}></i>
+                </button>
+            </div>
+        </nav>
     )
 })
 

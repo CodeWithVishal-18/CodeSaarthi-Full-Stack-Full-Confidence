@@ -1,0 +1,442 @@
+/*
+ * Site colours, fonts and shared styles. Loaded after Bootstrap and App.css.
+ *
+ * Every colour is a variable, defined once for dark and once for light mode.
+ * Accent colours (violet, pink, mint, peach, sky, yellow) are chosen to have a
+ * contrast of at least 4.5:1 as text on the page and card backgrounds.
+ * Use an accent with a class: <div className="accent-mint"> sets --accent.
+ */
+
+[data-bs-theme="dark"] {
+  color-scheme: dark;
+  --page: #15132b;
+  --card: #211e3f;
+  --ink: #f4f1ff;
+  --ink-rgb: 244, 241, 255;
+  --muted-rgb: 187, 180, 219;
+  --line: #3d3869;
+  --on-accent: #1b1638;
+
+  --violet: #b9a5ff;
+  --violet-rgb: 185, 165, 255;
+  --pink: #ff9ed2;
+  --pink-rgb: 255, 158, 210;
+  --mint: #7fe7c4;
+  --mint-rgb: 127, 231, 196;
+  --peach: #ffc296;
+  --peach-rgb: 255, 194, 150;
+  --sky: #8fd0ff;
+  --sky-rgb: 143, 208, 255;
+  --yellow: #ffe08a;
+  --yellow-rgb: 255, 224, 138;
+
+  --code-bg: #0e0c20;
+}
+
+[data-bs-theme="light"] {
+  color-scheme: light;
+  --page: #fff9f2;
+  --card: #ffffff;
+  --ink: #2a2350;
+  --ink-rgb: 42, 35, 80;
+  --muted-rgb: 94, 86, 130;
+  --line: #e4daf3;
+  --on-accent: #ffffff;
+
+  --violet: #6535d6;
+  --violet-rgb: 101, 53, 214;
+  --pink: #ae1f69;
+  --pink-rgb: 174, 31, 105;
+  --mint: #08694d;
+  --mint-rgb: 8, 105, 77;
+  --peach: #9c430a;
+  --peach-rgb: 156, 67, 10;
+  --sky: #125c9a;
+  --sky-rgb: 18, 92, 154;
+  --yellow: #7a5600;
+  --yellow-rgb: 122, 86, 0;
+
+  --code-bg: #2a2350;
+}
+
+/* Bootstrap picks its colours from these */
+[data-bs-theme="dark"],
+[data-bs-theme="light"] {
+  --bs-body-bg: var(--page);
+  --bs-body-color: var(--ink);
+  --bs-body-color-rgb: var(--ink-rgb);
+  --bs-border-color: var(--line);
+  --bs-primary-rgb: var(--violet-rgb);
+  --bs-secondary-rgb: var(--muted-rgb);
+  --bs-success-rgb: var(--mint-rgb);
+  --bs-danger-rgb: var(--pink-rgb);
+  --bs-warning-rgb: var(--yellow-rgb);
+  --bs-info-rgb: var(--sky-rgb);
+  --bs-link-color-rgb: var(--violet-rgb);
+  --bs-link-hover-color-rgb: var(--pink-rgb);
+  --bs-code-color: var(--pink);
+  --bs-font-sans-serif: "Nunito Variable", system-ui, sans-serif;
+  --bs-font-monospace: "JetBrains Mono Variable", Consolas, monospace;
+}
+
+.accent-violet { --accent: var(--violet); --accent-rgb: var(--violet-rgb); }
+.accent-pink { --accent: var(--pink); --accent-rgb: var(--pink-rgb); }
+.accent-mint { --accent: var(--mint); --accent-rgb: var(--mint-rgb); }
+.accent-peach { --accent: var(--peach); --accent-rgb: var(--peach-rgb); }
+.accent-sky { --accent: var(--sky); --accent-rgb: var(--sky-rgb); }
+.accent-yellow { --accent: var(--yellow); --accent-rgb: var(--yellow-rgb); }
+
+/* ---------- Text ---------- */
+
+body {
+  line-height: 1.65;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 800;
+}
+
+/* No ligatures: students must see -> and != exactly as they type them */
+code, pre {
+  font-variant-ligatures: none;
+}
+
+:not(pre) > code {
+  background: rgba(var(--pink-rgb), 0.1);
+  border-radius: 6px;
+  padding: 0.1em 0.35em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 2px;
+}
+
+/* ---------- Navbar ---------- */
+
+.site-nav {
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--yellow);
+  background: rgba(var(--yellow-rgb), 0.14);
+}
+
+/* ---------- Cards, badges and buttons ---------- */
+
+.card {
+  --bs-card-bg: var(--card);
+  --bs-card-border-color: var(--line);
+  --bs-card-border-radius: 20px;
+  --bs-card-inner-border-radius: 19px;
+}
+
+.course-card {
+  display: block;
+  height: 100%;
+  padding: 1.25rem;
+  color: var(--ink);
+  text-decoration: none;
+  background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.16), rgba(var(--accent-rgb), 0.03) 65%), var(--card);
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
+  border-radius: 24px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.course-card:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+  transform: translateY(-5px);
+}
+
+/* Small coloured square behind an icon */
+.icon-chip {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.25em;
+  height: 2.25em;
+  font-size: 1rem;
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.16);
+  border-radius: 12px;
+}
+
+.course-card .icon-chip {
+  background: var(--card);
+  font-size: 1.35rem;
+  border-radius: 16px;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.15rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.12);
+  border: 1px solid rgba(var(--accent-rgb), 0.4);
+  border-radius: 999px;
+}
+
+/* Solid, so the text stays readable on a tinted background */
+.course-card .pill,
+.hero .pill {
+  background: var(--card);
+}
+
+button.pill {
+  padding: 0.35rem 1.1rem;
+  font-size: 0.95rem;
+}
+
+button.pill.active {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+.btn {
+  --bs-btn-border-radius: 999px;
+  --bs-btn-font-weight: 700;
+}
+
+.btn-lg {
+  --bs-btn-border-radius: 999px;
+}
+
+.btn-primary { --accent: var(--violet); }
+.btn-success { --accent: var(--mint); }
+
+.btn-primary,
+.btn-success {
+  --bs-btn-color: var(--on-accent);
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-color: var(--on-accent);
+  --bs-btn-hover-bg: var(--accent);
+  --bs-btn-hover-border-color: var(--accent);
+  --bs-btn-active-color: var(--on-accent);
+  --bs-btn-active-bg: var(--accent);
+  --bs-btn-active-border-color: var(--accent);
+  --bs-btn-disabled-color: var(--on-accent);
+  --bs-btn-disabled-bg: var(--accent);
+  --bs-btn-disabled-border-color: var(--accent);
+}
+
+.btn-outline-primary,
+.btn-outline-secondary {
+  --bs-btn-color: var(--violet);
+  --bs-btn-border-color: var(--violet);
+  --bs-btn-hover-color: var(--on-accent);
+  --bs-btn-hover-bg: var(--violet);
+  --bs-btn-hover-border-color: var(--violet);
+  --bs-btn-active-color: var(--on-accent);
+  --bs-btn-active-bg: var(--violet);
+  --bs-btn-active-border-color: var(--violet);
+  --bs-btn-disabled-color: var(--violet);
+  --bs-btn-disabled-border-color: var(--violet);
+}
+
+/* ---------- Home ---------- */
+
+.hero {
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  background:
+    radial-gradient(circle at 90% 10%, rgba(var(--pink-rgb), 0.28), transparent 45%),
+    radial-gradient(circle at 75% 100%, rgba(var(--sky-rgb), 0.22), transparent 45%),
+    linear-gradient(135deg, rgba(var(--violet-rgb), 0.24), rgba(var(--violet-rgb), 0.06)),
+    var(--card);
+  border: 1px solid var(--line);
+  border-radius: 32px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+/* ---------- Course pages ---------- */
+
+.list-group {
+  --bs-list-group-bg: var(--card);
+  --bs-list-group-border-color: var(--line);
+  --bs-list-group-action-hover-color: var(--ink);
+  --bs-list-group-action-hover-bg: rgba(var(--violet-rgb), 0.14);
+  --bs-list-group-action-active-color: var(--ink);
+  --bs-list-group-action-active-bg: rgba(var(--violet-rgb), 0.2);
+  --bs-list-group-active-color: var(--on-accent);
+  --bs-list-group-active-bg: var(--violet);
+  --bs-list-group-active-border-color: var(--violet);
+  --bs-list-group-border-radius: 18px;
+}
+
+.list-group-item:not(.active) .day-done {
+  color: var(--mint);
+}
+
+.notes-section h4 {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.notes-section h4::before {
+  content: "";
+  flex: 0 0 6px;
+  border-radius: 6px;
+  background: linear-gradient(var(--violet), var(--pink));
+}
+
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--ink);
+  --bs-table-border-color: var(--line);
+}
+
+.table thead th {
+  background: rgba(var(--violet-rgb), 0.14);
+}
+
+/* Always dark, so code looks the same in both modes */
+.code-box {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1rem;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.code-box pre {
+  width: 100%;
+  margin: 0;
+  overflow: auto;
+  color: #ffd9b3;
+}
+
+.code-box button {
+  margin-left: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  color: #f4f1ff;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+}
+
+.code-box button:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.output-box {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  overflow: auto;
+  background: rgba(var(--mint-rgb), 0.08);
+  border-left: 4px solid var(--mint);
+  border-radius: 4px 14px 14px 4px;
+}
+
+.callout {
+  padding: 0.9rem 1.1rem;
+  background: rgba(var(--accent-rgb), 0.1);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  border-radius: 18px;
+}
+
+.callout strong {
+  color: var(--accent);
+}
+
+.reveal summary {
+  width: fit-content;
+  padding: 0.2rem 0.9rem;
+  font-weight: 700;
+  color: var(--violet);
+  cursor: pointer;
+  background: rgba(var(--violet-rgb), 0.1);
+  border-radius: 999px;
+}
+
+.reveal summary:hover {
+  background: rgba(var(--violet-rgb), 0.18);
+}
+
+.quiz-option {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  margin-bottom: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.quiz-option:hover {
+  border-color: var(--violet);
+}
+
+.quiz-option input {
+  accent-color: var(--violet);
+}
+
+/* ---------- Progress ---------- */
+
+.day-progress {
+  height: 12px;
+  overflow: hidden;
+  background: rgba(var(--violet-rgb), 0.18);
+  border-radius: 999px;
+}
+
+.day-progress div {
+  height: 100%;
+  background: linear-gradient(90deg, var(--violet), var(--pink));
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+.confetti {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+}
+
+.confetti i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  border-radius: 3px;
+  animation: confetti 0.9s ease-out forwards;
+}
+
+@keyframes confetti {
+  to {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) rotate(320deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .confetti {
+    display: none;
+  }
+}

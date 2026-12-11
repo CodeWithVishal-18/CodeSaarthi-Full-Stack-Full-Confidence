@@ -1,6 +1,6 @@
 import React, { memo, useState } from "react";
 
-let SideBar = memo(({ topics, active, onSelect }) => {
+let SideBar = memo(({ topics, active, onSelect, doneKeys = [] }) => {
     let [open, setOpen] = useState(false);
 
     let currentLabel = topics.find(t => t.key === active)?.label;
@@ -17,7 +17,7 @@ let SideBar = memo(({ topics, active, onSelect }) => {
                     <div className="dropdown-menu-box shadow">
                         {topics.map((topic) => (
                             <div key={topic.key} className={`dropdown-item-box ${active === topic.key ? "active" : ""}`} onClick={() => { onSelect(topic.key); setOpen(false); }} >
-                                {topic.label}
+                                {topic.label} {doneKeys.includes(topic.key) && <i className="bi bi-check-circle-fill" aria-label="Done"></i>}
                             </div>
                         ))}
                     </div>
@@ -28,7 +28,9 @@ let SideBar = memo(({ topics, active, onSelect }) => {
                 {topics.map((topic) => (
                     <button key={topic.key} onClick={() => onSelect(topic.key)} className={`list-group-item list-group-item-action d-flex justify-content-between align-items-center ${active === topic.key ? "active fw-bold" : ""}`} >
                         {topic.label}
-                        {active === topic.key && <i className="bi bi-chevron-right"></i>}
+                        {doneKeys.includes(topic.key)
+                            ? <i className="bi bi-check-circle-fill day-done" aria-label="Done"></i>
+                            : active === topic.key && <i className="bi bi-chevron-right"></i>}
                     </button>
                 ))}
             </div>

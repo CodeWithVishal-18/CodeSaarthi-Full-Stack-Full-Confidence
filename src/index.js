@@ -3,7 +3,10 @@ import ReactDOM from 'react-dom/client';
 import "../node_modules/bootstrap/dist/css/bootstrap.min.css"
 import "../node_modules/bootstrap/dist/js/bootstrap.min.js"
 import "bootstrap-icons/font/bootstrap-icons.css";
+import "@fontsource-variable/nunito";
+import "@fontsource-variable/jetbrains-mono";
 import "./App.css"
+import "./theme.css"
 
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom';
 import App from './App';

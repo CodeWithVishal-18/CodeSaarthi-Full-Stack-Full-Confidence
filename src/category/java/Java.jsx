@@ -6,7 +6,7 @@ let Java = () => (
     <CoursePage
         course={javaCourse}
         heading="Java Topics"
-        icon={<i className="bi bi-filetype-java" style={{ color: "#e76f00" }}></i>}
+        icon={<i className="bi bi-filetype-java text-danger"></i>}
         basePath="/java"
     />
 )

@@ -1,30 +1,11 @@
-import React, { useContext, useState } from 'react'
-import { ThemeContext } from '../../hooks/ThemeContext'
+import React from 'react'
+import CodeBlock from '../CodeBlock'
+import DayProgress from './DayProgress'
+import MarkDone from './MarkDone'
 
 // Shows text between `backticks` as inline code
 let RichText = ({ children }) =>
     children.split("`").map((part, i) => (i % 2 === 1 ? <code key={i}>{part}</code> : part))
-
-let CodeBlock = ({ code }) => {
-    let { theme } = useContext(ThemeContext)
-    let [copied, setCopied] = useState(false)
-    let copyCode = () => {
-        navigator.clipboard.writeText(code)
-        setCopied(true)
-        setTimeout(() => setCopied(false), 800)
-    }
-
-    return (
-        <div className={`rounded-3 p-3 mb-3 d-flex justify-content-between align-items-start ${theme === "dark" ? "bg-black" : "bg-light border"}`}>
-            <pre className="mb-0 overflow-auto w-100">
-                <code className={theme === "dark" ? "text-warning" : "text-danger"}>{code}</code>
-            </pre>
-            <button className={`btn btn-sm border-0 ms-3 ${theme === "dark" ? "btn-outline-light" : "btn-outline-dark"}`} aria-label="Copy code" onClick={copyCode}>
-                <i className={`bi ${copied ? "bi-clipboard-check" : "bi-clipboard"}`}></i>
-            </button>
-        </div>
-    )
-}
 
 let Block = ({ block }) => {
     if (block.code) return <CodeBlock code={block.code} />
@@ -33,7 +14,7 @@ let Block = ({ block }) => {
         return (
             <div className="mb-3">
                 {block.label !== "" && <small className="text-secondary fw-semibold">{block.label || "Output"}</small>}
-                <pre className="border-start border-3 border-success ps-3 py-1 mb-0 overflow-auto">{block.output}</pre>
+                <pre className="output-box">{block.output}</pre>
             </div>
         )
     }
@@ -64,25 +45,32 @@ let Block = ({ block }) => {
 }
 
 let Sections = ({ sections }) => sections.map(section => (
-    <section key={section.title} className="my-5">
-        <h4 className="fw-bold mb-3">{section.title}</h4>
+    <section key={section.title} className="my-5 notes-section">
+        <h4 className="mb-3">{section.title}</h4>
         {section.blocks.map((block, i) => <Block key={i} block={block} />)}
     </section>
 ))
 
+// Section title with a coloured icon
+let Heading = ({ icon, accent, children }) => (
+    <h4 className={`mb-3 d-flex align-items-center gap-2 accent-${accent}`}>
+        <span className="icon-chip"><i className={`bi ${icon}`}></i></span> {children}
+    </h4>
+)
+
 // Hidden until the student clicks it
 let Reveal = ({ label, children }) => (
-    <details className="my-2">
-        <summary className="text-primary fw-semibold">{label}</summary>
+    <details className="my-2 reveal">
+        <summary>{label}</summary>
         <div className="mt-2">{children}</div>
     </details>
 )
 
 // A titled list at the end of a day; shows nothing when the day doesn't have it.
 // `answers` (optional) are lists of blocks in the same order as the items.
-let EndList = ({ title, icon, items, answers, List = "ul" }) => items ? (
+let EndList = ({ title, icon, accent, items, answers, List = "ul" }) => items ? (
     <section className="my-5">
-        <h4 className="mb-3"><i className={`bi ${icon}`}></i> {title}</h4>
+        <Heading icon={icon} accent={accent}>{title}</Heading>
         <List>
             {items.map((item, i) => (
                 <li key={i} className="mb-2">
@@ -98,23 +86,23 @@ let EndList = ({ title, icon, items, answers, List = "ul" }) => items ? (
     </section>
 ) : null
 
-let levelColors = { Easy: "success", Medium: "warning", Hard: "danger" }
+let levelAccents = { Easy: "mint", Medium: "yellow", Hard: "pink" }
 
 let Practice = ({ problems, starter }) => problems ? (
     <section className="my-5">
-        <h4 className="mb-3"><i className="bi bi-code-slash text-primary"></i> Practice problems</h4>
+        <Heading icon="bi-code-slash" accent="violet">Practice problems</Heading>
         <p>Try each problem for at least 15 minutes before you open the hint, and write your own version before you open the solution. The programs read their input without asking for it, as on CodeChef, so just type the input and press Enter.</p>
         {starter && (
-            <div className="border rounded-3 p-3 mb-3">
-                <h5 className="fw-semibold">Starter code</h5>
+            <div className="card no-lift p-3 mb-3">
+                <h5>Starter code</h5>
                 <p>Today's programs all begin with the same code from the notes. Copy it to the top of your file, then write your function and <code>main</code> below it. The solutions show only the part you write.</p>
                 <Reveal label="Show starter code"><CodeBlock code={starter} /></Reveal>
             </div>
         )}
         {problems.map((problem, i) => (
-            <div key={problem.title} className="border rounded-3 p-3 mb-3">
-                <h5 className="fw-semibold">
-                    {i + 1}. {problem.title} <span className={`badge text-bg-${levelColors[problem.level]} fs-6 fw-normal ms-1`}>{problem.level}</span>
+            <div key={problem.title} className="card no-lift p-3 mb-3">
+                <h5>
+                    {i + 1}. {problem.title} <span className={`pill accent-${levelAccents[problem.level]} ms-1`}>{problem.level}</span>
                 </h5>
                 <p><RichText>{problem.task}</RichText></p>
                 {problem.input && <Block block={{ label: "Sample input", output: problem.input }} />}
@@ -126,38 +114,41 @@ let Practice = ({ problems, starter }) => problems ? (
     </section>
 ) : null
 
-let Callout = ({ title, icon, color, text }) => text ? (
-    <div className={`border-start border-4 border-${color} ps-3 my-4`}>
-        <strong><i className={`bi ${icon} text-${color}`}></i> {title}:</strong> <RichText>{text}</RichText>
+let Callout = ({ title, icon, accent, text }) => text ? (
+    <div className={`callout accent-${accent} my-3`}>
+        <strong><i className={`bi ${icon}`}></i> {title}:</strong> <RichText>{text}</RichText>
     </div>
 ) : null
 
 let BootcampContent = ({ data }) => (
     // key: start every day with fresh blocks (e.g. no leftover "copied" icon)
     <div key={data.slug}>
-        <h2 className="fw-bold">{data.title}</h2>
-        <p className="text-secondary">{data.phase}</p>
+        <DayProgress />
+        <span className="pill accent-pink mt-4 mb-2">{data.phase}</span>
+        <h2>{data.title}</h2>
         {data.intro && <p><RichText>{data.intro}</RichText></p>}
 
         <Sections sections={data.sections} />
 
-        <Callout title="Real-world use" icon="bi-globe2" color="info" text={data.realWorld} />
-        <Callout title="AI activity" icon="bi-robot" color="warning" text={data.aiActivity} />
+        <Callout title="Real-world use" icon="bi-globe2" accent="sky" text={data.realWorld} />
+        <Callout title="AI activity" icon="bi-robot" accent="peach" text={data.aiActivity} />
 
-        <EndList title="Common mistakes" icon="bi-exclamation-triangle-fill text-danger" items={data.mistakes} />
-        <EndList title="Self-check" icon="bi-check2-square text-success" items={data.selfCheck} answers={data.answers} List="ol" />
+        <EndList title="Common mistakes" icon="bi-exclamation-triangle-fill" accent="pink" items={data.mistakes} />
+        <EndList title="Self-check" icon="bi-check2-square" accent="mint" items={data.selfCheck} answers={data.answers} List="ol" />
         <Practice problems={data.practice} starter={data.starter} />
-        <EndList title="Checklist" icon="bi-list-check text-success" items={data.checklist} />
+        <EndList title="Checklist" icon="bi-list-check" accent="sky" items={data.checklist} />
 
         {data.appendix && (
             <div className="border-top pt-4 mt-5">
-                <h3 className="fw-bold">{data.appendix.title}</h3>
+                <h3>{data.appendix.title}</h3>
                 <p className="text-secondary">{data.appendix.intro}</p>
                 <Sections sections={data.appendix.sections} />
             </div>
         )}
 
         {data.next && <p><strong>Next:</strong> {data.next}</p>}
+
+        <MarkDone slug={data.slug} />
     </div>
 )
 

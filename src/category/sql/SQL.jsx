@@ -6,7 +6,7 @@ let SQL = () => (
     <CoursePage
         course={sqlData}
         heading="SQL Topics"
-        icon={<i className="bi bi-filetype-sql" style={{ color: "orange" }}></i>}
+        icon={<i className="bi bi-filetype-sql text-success"></i>}
         basePath="/sql"
     />
 )

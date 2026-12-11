@@ -6,7 +6,7 @@ let SpringBoot = () => (
     <CoursePage
         course={springBootCourse}
         heading="Spring Boot Topics"
-        icon={<i className="bi bi-leaf" style={{ color: "#6db33f" }}></i>}
+        icon={<i className="bi bi-leaf text-success"></i>}
         basePath="/springboot"
     />
 )

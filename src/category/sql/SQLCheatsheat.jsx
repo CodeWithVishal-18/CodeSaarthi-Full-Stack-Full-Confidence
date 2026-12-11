@@ -1,5 +1,6 @@
 import React, { memo } from 'react'
 import useFetch from '../../hooks/useFetch';
+import CodeBlock from '../CodeBlock';
 
 
 let SQLCheatsheat = memo(() => {
@@ -15,10 +16,6 @@ let SQLCheatsheat = memo(() => {
     if (loading || !data) {
         return <p className="text-center mt-4">Loading cheatsheet ...</p>;
     }
-    let copyCode = (text) => {
-        navigator.clipboard.writeText(text)
-        alert("Command copied!")
-    }
     return (
         <div className="container py-4">
             <h1 className="mb-2">{data.topic}</h1>
@@ -33,14 +30,7 @@ let SQLCheatsheat = memo(() => {
                                 <h6 className="fw-semibold">{item.title}</h6>
 
                                 {item.description && (<p className="text-secondary mb-2"> {item.description} </p>)}
-                                {item.syntax && (
-                                    <div className="d-flex justify-content-between align-items-start bg-black rounded-4 p-2">
-                                        <pre className="text-warning mb-0 mt-1 ms-3">
-                                            <code>{item.syntax}</code>
-                                        </pre>
-                                        <button className="btn btn-outline-light border-0 me-3" onClick={() => copyCode(item.syntax)}><i className="bi bi-clipboard"></i></button>
-                                    </div>
-                                )}
+                                {item.syntax && <CodeBlock code={item.syntax} />}
                             </div>
                         ))}
                     </div>

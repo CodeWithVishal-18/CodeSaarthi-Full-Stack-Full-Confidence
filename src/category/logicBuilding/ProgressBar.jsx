@@ -6,16 +6,16 @@ let ProgressBar=memo(({ steps, activeStep, setActiveStep }) => {
             <span><i className="bi bi-align-start"></i></span>
             {steps.map((step, index) => (
                 <React.Fragment key={index}>
-                    <div className="flex-grow-1 mx-2" style={{ height: "2px", background: "#ccc" }}></div>
-                    <div
+                    <div className="flex-grow-1 mx-2" style={{ height: "2px", background: "var(--line)" }}></div>
+                    <button
                         onClick={() => setActiveStep(step.key)}
-                        className={`px-3 py-1 rounded-pill ${activeStep === step.key ? "bg-success text-white" : "border border-2 border-danger"}`}
-                        style={{ cursor: "pointer", whiteSpace: "nowrap" }}>
+                        className={`pill accent-violet ${activeStep === step.key ? "active" : ""}`}
+                        style={{ whiteSpace: "nowrap" }}>
                         {step.label}
-                    </div>
+                    </button>
                 </React.Fragment>
             ))}
-            <div className="flex-grow-1 mx-2" style={{ height: "2px", background: "#ccc" }}></div>
+            <div className="flex-grow-1 mx-2" style={{ height: "2px", background: "var(--line)" }}></div>
             <span><i className="bi bi-align-end"></i></span>
         </div>
     )

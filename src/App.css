@@ -1,23 +1,23 @@
 .card {
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
-.card:hover {
+.card:not(.no-lift):hover {
   transform: translateY(-5px);
 }
 
-button {
-  transition: all 0.2s ease;
+.btn {
+  transition: transform 0.2s ease;
 }
 
-button:hover {
+.btn:hover {
   transform: scale(1.05);
 }
 
 .codeColorLogo {
   font-size: 1.6rem;
   font-weight: bold;
-  background: linear-gradient(90deg, #60a5fa, #2563eb, #60a5fa);
+  background: linear-gradient(90deg, var(--sky), var(--violet), var(--sky));
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -39,7 +39,7 @@ button:hover {
 .saarthiColorLogo {
   font-size: 1.6rem;
   font-weight: bold;
-  background: linear-gradient(90deg, #fde68a, #f59e0b, #fde68a);
+  background: linear-gradient(90deg, var(--pink), var(--peach), var(--pink));
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -76,7 +76,7 @@ button:hover {
   content: '';
   width: 80px;
   height: 80px;
-  background: rgba(13, 110, 253, 0.2);
+  background: rgba(var(--violet-rgb), 0.2);
   border-radius: 50%;
   position: absolute;
   top: 50%;
@@ -110,8 +110,8 @@ button:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--bs-body-bg);
-  border: 1px solid #ddd;
+  background: var(--card);
+  border: 1px solid var(--line);
   cursor: pointer;
 }
 
@@ -120,8 +120,8 @@ button:hover {
   border-radius: 10px;
   overflow-y: auto;
   max-height: 250px;
-  background: var(--bs-body-bg);
-  border: 1px solid #ddd;
+  background: var(--card);
+  border: 1px solid var(--line);
 
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -138,11 +138,20 @@ button:hover {
 }
 
 .dropdown-item-box.active {
-  background: #0d6efd;
-  color: white;
+  background: var(--violet);
+  color: var(--on-accent);
 }
 /* Keeps course sidebars below the fixed-top navbar when scrolling */
 .sidebar-sticky {
   position: sticky;
   top: 72px;
+}
+
+/* A long day list scrolls on its own instead of running off the screen */
+@media (min-width: 992px) {
+  .sidebar-sticky {
+    max-height: calc(100vh - 88px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
 }
