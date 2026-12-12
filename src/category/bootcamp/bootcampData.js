@@ -1,16 +1,18 @@
 import { dayZero } from './day0Data'
 import { phase1Practice } from './phase1Practice'
+import { phase2Practice } from './phase2Practice'
 import { phase2Days } from './phase2Data'
 import { phase3Days } from './phase3Data'
 
 /*
  * 15 Days Bootcamp: C Programming & DSA.
  * Phase 1 (Days 1-5) is here; Day 0 and Phases 2 and 3 are in their own files.
- * phase1Practice adds `answers` and `practice` to Days 1-5 (format described there).
+ * phase1Practice and phase2Practice add `answers`, `practice` and `starter` to
+ * Days 1-12 (format described there).
  *
  * Each day: { slug, title, phase, sections }
  * Optional: intro, realWorld, aiActivity, mistakes, selfCheck, answers,
- *           practice, checklist, appendix ({ title, intro, sections }), next
+ *           starter, practice, checklist, appendix ({ title, intro, sections }), next
  *
  * Section blocks (see BootcampContent.jsx):
  *   { text }            paragraph          { code }          C code with a copy button
@@ -796,9 +798,7 @@ printf("%d\n", ptr->y); // 4, using the pointer; same as (*ptr).y`
     }
 ]
 
-export let bootcampDays = [
-    dayZero,
-    ...phase1Days.map(day => ({ ...day, ...phase1Practice[day.slug] })),
-    ...phase2Days,
-    ...phase3Days
-]
+let practice = { ...phase1Practice, ...phase2Practice }
+
+export let bootcampDays = [dayZero, ...phase1Days, ...phase2Days, ...phase3Days]
+    .map(day => ({ ...day, ...practice[day.slug] }))

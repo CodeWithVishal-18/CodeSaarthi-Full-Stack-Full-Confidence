@@ -100,10 +100,17 @@ let EndList = ({ title, icon, items, answers, List = "ul" }) => items ? (
 
 let levelColors = { Easy: "success", Medium: "warning", Hard: "danger" }
 
-let Practice = ({ problems }) => problems ? (
+let Practice = ({ problems, starter }) => problems ? (
     <section className="my-5">
         <h4 className="mb-3"><i className="bi bi-code-slash text-primary"></i> Practice problems</h4>
         <p>Try each problem for at least 15 minutes before you open the hint, and write your own version before you open the solution. The programs read their input without asking for it, as on CodeChef, so just type the input and press Enter.</p>
+        {starter && (
+            <div className="border rounded-3 p-3 mb-3">
+                <h5 className="fw-semibold">Starter code</h5>
+                <p>Today's programs all begin with the same code from the notes. Copy it to the top of your file, then write your function and <code>main</code> below it. The solutions show only the part you write.</p>
+                <Reveal label="Show starter code"><CodeBlock code={starter} /></Reveal>
+            </div>
+        )}
         {problems.map((problem, i) => (
             <div key={problem.title} className="border rounded-3 p-3 mb-3">
                 <h5 className="fw-semibold">
@@ -139,7 +146,7 @@ let BootcampContent = ({ data }) => (
 
         <EndList title="Common mistakes" icon="bi-exclamation-triangle-fill text-danger" items={data.mistakes} />
         <EndList title="Self-check" icon="bi-check2-square text-success" items={data.selfCheck} answers={data.answers} List="ol" />
-        <Practice problems={data.practice} />
+        <Practice problems={data.practice} starter={data.starter} />
         <EndList title="Checklist" icon="bi-list-check text-success" items={data.checklist} />
 
         {data.appendix && (
