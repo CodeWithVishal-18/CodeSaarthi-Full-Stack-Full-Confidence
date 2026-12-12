@@ -70,11 +70,52 @@ let Sections = ({ sections }) => sections.map(section => (
     </section>
 ))
 
-// A titled list at the end of a day; shows nothing when the day doesn't have it
-let EndList = ({ title, icon, items, List = "ul" }) => items ? (
+// Hidden until the student clicks it
+let Reveal = ({ label, children }) => (
+    <details className="my-2">
+        <summary className="text-primary fw-semibold">{label}</summary>
+        <div className="mt-2">{children}</div>
+    </details>
+)
+
+// A titled list at the end of a day; shows nothing when the day doesn't have it.
+// `answers` (optional) are lists of blocks in the same order as the items.
+let EndList = ({ title, icon, items, answers, List = "ul" }) => items ? (
     <section className="my-5">
         <h4 className="mb-3"><i className={`bi ${icon}`}></i> {title}</h4>
-        <List>{items.map((item, i) => <li key={i} className="mb-2"><RichText>{item}</RichText></li>)}</List>
+        <List>
+            {items.map((item, i) => (
+                <li key={i} className="mb-2">
+                    <RichText>{item}</RichText>
+                    {answers && (
+                        <Reveal label="Show answer">
+                            {answers[i].map((block, b) => <Block key={b} block={block} />)}
+                        </Reveal>
+                    )}
+                </li>
+            ))}
+        </List>
+    </section>
+) : null
+
+let levelColors = { Easy: "success", Medium: "warning", Hard: "danger" }
+
+let Practice = ({ problems }) => problems ? (
+    <section className="my-5">
+        <h4 className="mb-3"><i className="bi bi-code-slash text-primary"></i> Practice problems</h4>
+        <p>Try each problem for at least 15 minutes before you open the hint, and write your own version before you open the solution. The programs read their input without asking for it, as on CodeChef, so just type the input and press Enter.</p>
+        {problems.map((problem, i) => (
+            <div key={problem.title} className="border rounded-3 p-3 mb-3">
+                <h5 className="fw-semibold">
+                    {i + 1}. {problem.title} <span className={`badge text-bg-${levelColors[problem.level]} fs-6 fw-normal ms-1`}>{problem.level}</span>
+                </h5>
+                <p><RichText>{problem.task}</RichText></p>
+                {problem.input && <Block block={{ label: "Sample input", output: problem.input }} />}
+                <Block block={{ label: "Expected output", output: problem.output }} />
+                <Reveal label="Show hint"><p><RichText>{problem.hint}</RichText></p></Reveal>
+                <Reveal label="Show solution"><CodeBlock code={problem.solution} /></Reveal>
+            </div>
+        ))}
     </section>
 ) : null
 
@@ -97,7 +138,8 @@ let BootcampContent = ({ data }) => (
         <Callout title="AI activity" icon="bi-robot" color="warning" text={data.aiActivity} />
 
         <EndList title="Common mistakes" icon="bi-exclamation-triangle-fill text-danger" items={data.mistakes} />
-        <EndList title="Self-check" icon="bi-check2-square text-success" items={data.selfCheck} List="ol" />
+        <EndList title="Self-check" icon="bi-check2-square text-success" items={data.selfCheck} answers={data.answers} List="ol" />
+        <Practice problems={data.practice} />
         <EndList title="Checklist" icon="bi-list-check text-success" items={data.checklist} />
 
         {data.appendix && (
