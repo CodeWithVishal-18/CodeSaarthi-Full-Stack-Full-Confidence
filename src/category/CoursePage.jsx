@@ -15,13 +15,16 @@ export let slugify = (text) =>
  * heading  - sidebar heading, e.g. "HTML Topics"
  * icon     - element shown before the heading
  * basePath - route of the course, e.g. "/html"
+ * Content  - component that renders one topic (default: FrontendContent)
+ *
+ * A topic can set its own `slug`; otherwise it is made from the title.
  */
-let CoursePage = memo(({ course, heading, icon, basePath }) => {
+let CoursePage = memo(({ course, heading, icon, basePath, Content = FrontendContent }) => {
     let { topicSlug } = useParams()
     let navigate = useNavigate()
 
     let topics = useMemo(
-        () => course.map(item => ({ key: slugify(item.title), label: item.title })),
+        () => course.map(item => ({ key: item.slug || slugify(item.title), label: item.title })),
         [course]
     )
     let activeIndex = topics.findIndex(t => t.key === topicSlug)
@@ -47,7 +50,7 @@ let CoursePage = memo(({ course, heading, icon, basePath }) => {
                 </div>
             </div>
             <div className="col-lg-9">
-                <FrontendContent data={data} />
+                <Content data={data} />
                 <div className="d-flex justify-content-between border-top pt-4 mt-5 mb-3">
                     <button className="btn btn-outline-secondary" disabled={activeIndex === 0} onClick={() => goTo(activeIndex - 1)} > <i className="bi bi-chevron-double-left"></i> Previous </button>
                     <span className="text-secondary"> {activeIndex + 1} / {topics.length} </span>

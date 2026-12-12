@@ -49,5 +49,14 @@ export const SyllabusData = {
       route: "/springboot",
       status: "active"
     }
+  ],
+  bootcamps: [
+    {
+      id: 1,
+      title: "C Programming & DSA",
+      description: "Day-wise notes with examples, common mistakes and a self-check for every day.",
+      route: "/bootcamp",
+      status: "active"
+    }
   ]
 }

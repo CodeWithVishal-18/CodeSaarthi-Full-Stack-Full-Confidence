@@ -17,6 +17,7 @@ import JavaScript from './category/javascript/JavaScript.jsx';
 import ReactCourse from './category/react/ReactCourse.jsx';
 import Java from './category/java/Java.jsx';
 import SpringBoot from './category/springboot/SpringBoot.jsx';
+import Bootcamp from './category/bootcamp/Bootcamp.jsx';
 import WorkingWindow from './WorkingWindow.jsx';
 import LogicBuilding from './category/logicBuilding/LogicBuilding.jsx';
 
@@ -32,6 +33,7 @@ let routes = createBrowserRouter([
       { path: "sql/:topicSlug?", element: <SQL /> },
       { path: "java/:topicSlug?", element: <Java /> },
       { path: "springboot/:topicSlug?", element: <SpringBoot /> },
+      { path: "bootcamp/:topicSlug?", element: <Bootcamp /> },
       { path: "sqlcheatsheet", element: <SQLCheatsheat /> },
       { path: "logic_building", element: <LogicBuilding /> },
       { path: "sorryy", element: <WorkingWindow /> },
