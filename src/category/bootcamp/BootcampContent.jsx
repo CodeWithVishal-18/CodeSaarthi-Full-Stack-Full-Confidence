@@ -32,7 +32,7 @@ let Block = ({ block }) => {
     if (block.output) {
         return (
             <div className="mb-3">
-                <small className="text-secondary fw-semibold">{block.label || "Output"}</small>
+                {block.label !== "" && <small className="text-secondary fw-semibold">{block.label || "Output"}</small>}
                 <pre className="border-start border-3 border-success ps-3 py-1 mb-0 overflow-auto">{block.output}</pre>
             </div>
         )
@@ -63,42 +63,53 @@ let Block = ({ block }) => {
     return <p><RichText>{block.text}</RichText></p>
 }
 
-let BootcampContent = ({ data }) => {
-    if (!data.sections) {
-        return (
-            <>
-                <h2 className="fw-bold">{data.title}</h2>
-                <p className="text-secondary mt-3"><i className="bi bi-hourglass-split text-warning"></i> Notes for this day are coming soon.</p>
-            </>
-        )
-    }
+let Sections = ({ sections }) => sections.map(section => (
+    <section key={section.title} className="my-5">
+        <h4 className="fw-bold mb-3">{section.title}</h4>
+        {section.blocks.map((block, i) => <Block key={i} block={block} />)}
+    </section>
+))
 
-    return (
-        // key: start every day with fresh blocks (e.g. no leftover "copied" icon)
-        <div key={data.slug}>
-            <h2 className="fw-bold">{data.title}</h2>
-            <p className="text-secondary">{data.phase}</p>
+// A titled list at the end of a day; shows nothing when the day doesn't have it
+let EndList = ({ title, icon, items, List = "ul" }) => items ? (
+    <section className="my-5">
+        <h4 className="mb-3"><i className={`bi ${icon}`}></i> {title}</h4>
+        <List>{items.map((item, i) => <li key={i} className="mb-2"><RichText>{item}</RichText></li>)}</List>
+    </section>
+) : null
 
-            {data.sections.map(section => (
-                <section key={section.title} className="my-5">
-                    <h4 className="fw-bold mb-3">{section.title}</h4>
-                    {section.blocks.map((block, i) => <Block key={i} block={block} />)}
-                </section>
-            ))}
+let Callout = ({ title, icon, color, text }) => text ? (
+    <div className={`border-start border-4 border-${color} ps-3 my-4`}>
+        <strong><i className={`bi ${icon} text-${color}`}></i> {title}:</strong> <RichText>{text}</RichText>
+    </div>
+) : null
 
-            <section className="my-5">
-                <h4 className="mb-3"><i className="bi bi-exclamation-triangle-fill text-danger"></i> Common mistakes</h4>
-                <ul>{data.mistakes.map((item, i) => <li key={i} className="mb-2"><RichText>{item}</RichText></li>)}</ul>
-            </section>
+let BootcampContent = ({ data }) => (
+    // key: start every day with fresh blocks (e.g. no leftover "copied" icon)
+    <div key={data.slug}>
+        <h2 className="fw-bold">{data.title}</h2>
+        <p className="text-secondary">{data.phase}</p>
+        {data.intro && <p><RichText>{data.intro}</RichText></p>}
 
-            <section className="my-5">
-                <h4 className="mb-3"><i className="bi bi-check2-square text-success"></i> Self-check</h4>
-                <ol>{data.selfCheck.map((item, i) => <li key={i} className="mb-2"><RichText>{item}</RichText></li>)}</ol>
-            </section>
+        <Sections sections={data.sections} />
 
-            {data.next && <p><strong>Next:</strong> {data.next}</p>}
-        </div>
-    )
-}
+        <Callout title="Real-world use" icon="bi-globe2" color="info" text={data.realWorld} />
+        <Callout title="AI activity" icon="bi-robot" color="warning" text={data.aiActivity} />
+
+        <EndList title="Common mistakes" icon="bi-exclamation-triangle-fill text-danger" items={data.mistakes} />
+        <EndList title="Self-check" icon="bi-check2-square text-success" items={data.selfCheck} List="ol" />
+        <EndList title="Checklist" icon="bi-list-check text-success" items={data.checklist} />
+
+        {data.appendix && (
+            <div className="border-top pt-4 mt-5">
+                <h3 className="fw-bold">{data.appendix.title}</h3>
+                <p className="text-secondary">{data.appendix.intro}</p>
+                <Sections sections={data.appendix.sections} />
+            </div>
+        )}
+
+        {data.next && <p><strong>Next:</strong> {data.next}</p>}
+    </div>
+)
 
 export default BootcampContent;

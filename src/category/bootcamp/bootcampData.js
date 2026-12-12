@@ -1,12 +1,18 @@
+import { phase2Days } from './phase2Data'
+import { phase3Days } from './phase3Data'
+
 /*
  * 15 Days Bootcamp: C Programming & DSA.
+ * Phase 1 (Days 1-5) is here; Phases 2 and 3 are in their own files.
  *
- * Each day: { slug, title, phase, sections, mistakes, selfCheck }
- * A day without `sections` shows a "notes coming soon" message.
+ * Each day: { slug, title, phase, sections }
+ * Optional: intro, realWorld, aiActivity, mistakes, selfCheck, checklist,
+ *           appendix ({ title, intro, sections }), next
  *
  * Section blocks (see BootcampContent.jsx):
  *   { text }            paragraph          { code }          C code with a copy button
- *   { list }            bullet points      { output }        program output / sample run
+ *   { list }            bullet points      { output }        program output or a text diagram;
+ *                                                           `label` replaces "Output" ("" hides it)
  *   { steps }           numbered list      { table }         { head, rows }
  * Text between `backticks` is shown as inline code.
  * Code uses String.raw so \n and \0 appear exactly as you type them in C.
@@ -785,14 +791,6 @@ printf("%d\n", ptr->y); // 4, using the pointer; same as (*ptr).y`
         ],
         next: "Phase 2 starts on Day 6 with time complexity and searching. Make sure you are comfortable with pointers and structures before then, because linked lists, stacks and trees are built from them."
     },
-    { slug: "day-6", title: "Day 6: Time Complexity and Searching" },
-    { slug: "day-7", title: "Day 7" },
-    { slug: "day-8", title: "Day 8" },
-    { slug: "day-9", title: "Day 9" },
-    { slug: "day-10", title: "Day 10" },
-    { slug: "day-11", title: "Day 11" },
-    { slug: "day-12", title: "Day 12" },
-    { slug: "day-13", title: "Day 13" },
-    { slug: "day-14", title: "Day 14" },
-    { slug: "day-15", title: "Day 15" }
+    ...phase2Days,
+    ...phase3Days
 ]
